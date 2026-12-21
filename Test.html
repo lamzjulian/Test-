@@ -282,7 +282,7 @@
 
 <script>
 const BRAND = "NovaUI";
-const BRAND_VERSION = "One 8.2";
+const BRAND_VERSION = "One 8.3";
 const BRAND_LOGO = "🌌";
 const TOTAL_STORAGE_MB = 131072;
 
@@ -443,7 +443,8 @@ draw();
 
   { name:"Nova Search", cat:"Utilities", icon:"🔍", bg:"linear-gradient(145deg,#f87171,#b91c1c)", code:
 `<!DOCTYPE html><html><head><meta name=viewport content="width=device-width,initial-scale=1"><style>
-body{font-family:sans-serif;background:#0b0d12;margin:0;padding:20px 14px;color:#fff}
+body{font-family:sans-serif;background:#0b0d12;margin:0;padding:0 14px 20px;color:#fff}
+#warn{background:#7f1d1d;border:1px solid #ef4444;color:#fca5a5;padding:12px 14px;margin:20px -14px 12px;font-size:12px;line-height:1.5;text-align:center;font-weight:600}
 .bar{display:flex;gap:8px;position:sticky;top:0;background:#0b0d12;padding:4px 0 12px}
 input{flex:1;border:none;border-radius:22px;padding:13px 18px;background:#1a1d26;color:#fff;font-size:15px}
 button{border:none;border-radius:22px;background:#0a84ff;color:#fff;font-weight:bold;padding:0 20px;cursor:pointer}
@@ -454,6 +455,7 @@ button{border:none;border-radius:22px;background:#0a84ff;color:#fff;font-weight:
 .snip{color:#c9c9cf;font-size:14px}
 .src{color:#888;font-size:12px;margin-top:8px}
 <\/style><\/head><body>
+<div id=warn>⚠️ SECURE DEVELOPMENT BUILD — Nova Search beta. This application is protected software. Attempting to tamper with, reverse-engineer, or exploit it is logged and prohibited. Violators will be permanently locked out of this device. Authorized personnel only.<\/div>
 <div class=bar><input id=q placeholder="Search the web…"><button onclick=go()>Search<\/button><\/div>
 <div id=out><\/div>
 <script>
@@ -490,14 +492,15 @@ const wikiP=fetch("https://en.wikipedia.org/w/api.php?action=query&list=search&s
 await Promise.all([ddP,wikiP]);
 out.innerHTML=html||(ok>0
   ?'<div style="color:#888;padding:20px;text-align:center">No results found for that.<\/div>'
-  :'<div style="color:#888;padding:20px;text-align:center">0 sources responded — the network may be blocked here. Try opening this file outside the editor.<\/div>');
+  :'<div style="color:#888;padding:20px;text-align:center">0 sources responded — the network may be restricted on this connection.<\/div>');
 }
 q.addEventListener("keydown",e=>{if(e.key==="Enter")go();});
 <\/script><\/body><\/html>` },
 
   { name:"Image Search", cat:"Utilities", icon:"🖼", bg:"linear-gradient(145deg,#f472b6,#6d28d9)", code:
 `<!DOCTYPE html><html><head><meta name=viewport content="width=device-width,initial-scale=1"><style>
-body{font-family:sans-serif;background:#0b0d12;margin:0;padding:20px 12px;color:#fff}
+body{font-family:sans-serif;background:#0b0d12;margin:0;padding:0 12px 20px;color:#fff}
+#warn{background:#7f1d1d;border:1px solid #ef4444;color:#fca5a5;padding:12px 14px;margin:20px -12px 12px;font-size:12px;line-height:1.5;text-align:center;font-weight:600}
 .bar{display:flex;gap:8px;position:sticky;top:0;background:#0b0d12;padding:4px 0 12px;z-index:5}
 input{flex:1;border:none;border-radius:22px;padding:13px 18px;background:#1a1d26;color:#fff;font-size:15px}
 button{border:none;border-radius:22px;background:#0a84ff;color:#fff;font-weight:bold;padding:0 20px;cursor:pointer}
@@ -508,6 +511,7 @@ button{border:none;border-radius:22px;background:#0a84ff;color:#fff;font-weight:
 #full p{color:#aaa;font-size:13px;margin-top:12px;text-align:center}
 #full button{margin-top:14px}
 <\/style><\/head><body>
+<div id=warn>⚠️ SECURE DEVELOPMENT BUILD — Image Search beta. This application is protected software. Attempting to tamper with, reverse-engineer, or exploit it is logged and prohibited. Violators will be permanently locked out of this device. Authorized personnel only.<\/div>
 <div class=bar><input id=q placeholder="Search images…"><button onclick=go()>Go<\/button><\/div>
 <div id=grid><\/div>
 <div id=full><img id=big><p id=cap><\/p><button onclick="full.style.display='none'">Close<\/button><\/div>
@@ -516,14 +520,9 @@ const grid=document.getElementById("grid"),q=document.getElementById("q");
 async function go(){
 const s=q.value.trim();if(!s)return;
 grid.innerHTML='<div style="color:#888;grid-column:1/-1;text-align:center;padding:30px">Searching…<\/div>';
-let results=[],ok=0;
+let results=[],ok=0,errs=[];
 function push(thumb,fullSrc,cap){ if(thumb) results.push({thumb:thumb,full:fullSrc,cap:cap}); }
-const ovP=p=>fetch("https://api.openverse.org/v1/images/?q="+encodeURIComponent(s)+"&page_size=20&license_type=commercial&page="+p)
-  .then(r=>r.json()).then(d=>{
-    if(d.results){ok++;}
-    (d.results||[]).forEach(im=>push(im.thumbnail||im.url,im.url,(im.title||"")+" — "+(im.creator||"unknown")));
-  }).catch(()=>{});
-const wkP=fetch("https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch="+encodeURIComponent(s)+"&gsrlimit=40&gsrnamespace=6&prop=imageinfo&iiprop=url&iiurlwidth=300&format=json&origin=*")
+const wkP=fetch("https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch="+encodeURIComponent(s)+"&gsrlimit=50&gsrnamespace=6&prop=imageinfo&iiprop=url&iiurlwidth=300&format=json&origin=*")
   .then(r=>r.json()).then(d=>{
     const pages=(d.query&&d.query.pages)||{};
     if(Object.keys(pages).length)ok++;
@@ -531,8 +530,13 @@ const wkP=fetch("https://commons.wikimedia.org/w/api.php?action=query&generator=
       const ii=pg.imageinfo&&pg.imageinfo[0];
       if(ii)push(ii.thumburl,ii.url,(pg.title||"").replace("File:","")+" — Wikimedia");
     });
-  }).catch(()=>{});
-await Promise.all([ovP(1),ovP(2),wkP]);
+  }).catch(e=>{errs.push("wiki:"+(e&&e.message||"?"));});
+const ovP=fetch("https://api.openverse.org/v1/images/?q="+encodeURIComponent(s)+"&page_size=20&license_type=commercial")
+  .then(r=>r.json()).then(d=>{
+    if(d.results){ok++;}
+    (d.results||[]).forEach(im=>push(im.thumbnail||im.url,im.url,(im.title||"")+" — "+(im.creator||"unknown")));
+  }).catch(e=>{errs.push("openverse:"+(e&&e.message||"?"));});
+await Promise.all([wkP,ovP]);
 grid.innerHTML="";
 results.forEach(im=>{
 const el=document.createElement("img");
@@ -542,7 +546,7 @@ el.onclick=()=>{big.src=im.full;cap.textContent=im.cap;full.style.display="flex"
 grid.appendChild(el);
 });
 if(!results.length)grid.innerHTML='<div style="color:#888;grid-column:1/-1;text-align:center;padding:30px">'+
-  (ok>0?"No images found for that.":"0 sources responded — the network may be blocked here. Try opening this file outside the editor.")+'<\/div>';
+  (ok>0?"No images found for that.":"0 of 2 sources responded on this connection.<br><small>"+errs.join(" · ")+"</small>")+'<\/div>';
 }
 q.addEventListener("keydown",e=>{if(e.key==="Enter")go();});
 <\/script><\/body><\/html>` },
