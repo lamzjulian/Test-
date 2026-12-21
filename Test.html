@@ -2,7 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
 <title>NovaUI</title>
 <style>
   :root {
@@ -29,7 +32,7 @@
   body { font-family:-apple-system,'SF Pro Display','Segoe UI',system-ui,sans-serif;
     background:#000; display:flex; justify-content:center; align-items:center; overflow:hidden; }
   #device { position:relative; overflow:hidden; width:100vw; height:100vh; height:100dvh; background:var(--bg); }
-  @media (min-width:500px) and (min-height:700px) {
+  @media (min-width:500px) and (min-height:700px) and (max-height:950px) {
     #device { width:390px; height:800px; max-height:94vh; border-radius:52px; border:10px solid #1a1a1a;
       box-shadow:0 0 0 2px #333, 0 30px 90px rgba(0,0,0,.9); }
   }
@@ -38,7 +41,7 @@
 
   #statusbar { height:44px; display:flex; justify-content:space-between; align-items:center;
     padding:0 28px; color:var(--text); font-size:14px; font-weight:600;
-    position:absolute; top:0; left:0; right:0; z-index:50; cursor:pointer; }
+    position:absolute; top:0; left:0; right:0; z-index:50; cursor:pointer; padding-top:env(safe-area-inset-top); }
   #statusbar .right { display:flex; gap:7px; align-items:center; font-size:12px; }
   #cc-chevron { font-size:11px; opacity:.6; }
   .batt { width:24px; height:12px; border:1.5px solid rgba(255,255,255,.5); border-radius:4px; position:relative; padding:1.5px; }
@@ -53,8 +56,13 @@
   #lockscreen { background:
     radial-gradient(120% 80% at 50% 0%, #2a3352 0%, transparent 60%),
     linear-gradient(180deg,#12141c,#000);
-    justify-content:flex-start; align-items:center; padding-top:76px; }
-  #lock-clock { font-size:80px; font-weight:600; color:var(--text); letter-spacing:-3px; }
+    justify-content:flex-start; align-items:center; padding-top:70px; }
+  #lock-widgets { display:flex; gap:12px; margin-top:18px; }
+  .lw { background:rgba(255,255,255,.12); backdrop-filter:blur(14px);
+    border-radius:18px; padding:10px 16px; text-align:center; min-width:86px; }
+  .lw .lwt { font-size:11px; color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:.5px; }
+  .lw .lwv { font-size:20px; color:var(--text); font-weight:600; margin-top:2px; }
+  #lock-clock { font-size:80px; font-weight:600; color:var(--text); letter-spacing:-3px; margin-top:6px; }
   #lock-date { color:var(--muted); font-size:15px; margin-top:2px; font-weight:500; }
   #lock-shield { margin-top:26px; display:none; flex-direction:column; align-items:center; gap:14px; }
   #passcode-dots { display:flex; gap:14px; }
@@ -65,7 +73,12 @@
     background:rgba(255,255,255,.12); color:var(--text); font-size:24px; font-weight:400; cursor:pointer;
     backdrop-filter:blur(10px); }
   .pc-key:active { background:rgba(255,255,255,.3); }
+  #forgot-btn { border:none; background:none; color:var(--muted); font-size:13px; cursor:pointer; }
   #bio-btn { border:none; background:none; color:var(--brand-color); font-size:15px; cursor:pointer; font-weight:500; }
+  #forgot-box { display:none; flex-direction:column; align-items:center; gap:10px; margin-top:8px; }
+  #forgot-q { color:var(--text); font-size:14px; font-weight:600; text-align:center; max-width:260px; }
+  #forgot-a { border:none; border-radius:14px; padding:11px 16px; background:rgba(255,255,255,.12);
+    color:var(--text); font-size:15px; text-align:center; outline:none; width:220px; }
   #lock-bottom { margin-top:auto; margin-bottom:38px; display:flex; flex-direction:column; align-items:center; gap:16px; }
   #lock-hint { color:var(--muted); font-size:13px; animation:pulse 2.4s infinite; }
   #lock-brand { color:var(--muted); font-size:11px; letter-spacing:4px; text-transform:uppercase; font-weight:600; }
@@ -122,6 +135,7 @@
   input[type=range] { width:130px; accent-color:var(--brand-color); }
   .storage-bar { background:#39393d; height:8px; border-radius:4px; overflow:hidden; margin-top:8px; }
   .storage-fill { height:100%; background:#30d158; transition:width .5s; }
+  .danger-row { color:#ff6b60 !important; }
 
   #note-input { width:100%; height:100%; min-height:380px; background:var(--surface);
     color:var(--text); border:none; border-radius:var(--radius); padding:18px;
@@ -222,11 +236,22 @@
   </div>
 
   <div class="screen" id="lockscreen">
+    <div id="lock-widgets">
+      <div class="lw"><div class="lwt">Battery</div><div class="lwv" id="lw-batt">--%</div></div>
+      <div class="lw"><div class="lwt">Today</div><div class="lwv" id="lw-date">--</div></div>
+    </div>
     <div id="lock-clock">--:--</div>
     <div id="lock-date"></div>
     <div id="lock-shield">
       <div id="passcode-dots"></div>
       <div id="passcode-pad"></div>
+      <button id="forgot-btn">Forgot password?</button>
+      <div id="forgot-box">
+        <div id="forgot-q"></div>
+        <input id="forgot-a" placeholder="Your answer">
+        <button class="install-btn" id="forgot-go">Verify</button>
+        <button id="forgot-btn" onclick="hideForgot()">Cancel</button>
+      </div>
       <button id="bio-btn">🔓 Face ID / Touch ID</button>
     </div>
     <div id="lock-bottom">
@@ -282,7 +307,7 @@
 
 <script>
 const BRAND = "NovaUI";
-const BRAND_VERSION = "One 8.3";
+const BRAND_VERSION = "One 9.0";
 const BRAND_LOGO = "🌌";
 const TOTAL_STORAGE_MB = 131072;
 
@@ -440,23 +465,55 @@ html+="<\/tr>";document.getElementById("cal").innerHTML=html;}
 function move(n){m+=n;if(m<0){m=11;y--;}if(m>11){m=0;y++;}draw();}
 draw();
 <\/script><\/body><\/html>` },
-  
+
   { name:"Nova Search", cat:"Utilities", icon:"🔍", bg:"linear-gradient(145deg,#f87171,#b91c1c)", code:
 `<!DOCTYPE html><html><head><meta name=viewport content="width=device-width,initial-scale=1"><style>
-body{font-family:sans-serif;background:#0b0d12;margin:0;padding:0 14px;display:flex;align-items:center;justify-content:center;min-height:100vh}
-#warn{background:#7f1d1d;border:1px solid #ef4444;color:#fca5a5;padding:18px 16px;font-size:13px;line-height:1.6;text-align:center;font-weight:600;border-radius:14px}
+body{font-family:sans-serif;background:#0b0d12;margin:0;padding:0 14px 20px;color:#fff}
+#warn{background:#7f1d1d;border:1px solid #ef4444;color:#fca5a5;padding:12px 14px;margin:20px -14px 12px;font-size:12px;line-height:1.5;text-align:center;font-weight:600}
+.bar{display:flex;gap:8px;position:sticky;top:0;background:#0b0d12;padding:4px 0 12px}
+input{flex:1;border:none;border-radius:22px;padding:13px 18px;background:#1a1d26;color:#fff;font-size:15px}
+button{border:none;border-radius:22px;background:#0a84ff;color:#fff;font-weight:bold;padding:0 20px;cursor:pointer}
+#out{display:flex;align-items:center;justify-content:center;min-height:60vh}
+#out div{background:#1a1d26;border-radius:18px;padding:18px 16px;font-size:13px;line-height:1.6;text-align:center;font-weight:600;color:#fca5a5;border:1px solid #ef4444;max-width:300px}
 <\/style><\/head><body>
-<div id=warn>⚠️ SECURE DEVELOPMENT BUILD<br><br>Nova Search is under active development and is not operational.<br><br>This application is protected software. Attempting to tamper with, reverse-engineer, or exploit it is logged and prohibited. Violators will be permanently locked out of this device.<br><br>Authorized personnel only.<\/div>
-<\/body><\/html>` },
+<div id=warn>⚠️ SECURE DEVELOPMENT BUILD — search backend offline during system upgrade. Tampering is logged and prohibited. Authorized personnel only.<\/div>
+<div class=bar><input id=q placeholder="Search the web…"><button onclick=go()>Search<\/button><\/div>
+<div id=out><\/div>
+<script>
+const out=document.getElementById("out"),q=document.getElementById("q");
+function go(){
+const s=q.value.trim();if(!s)return;
+out.innerHTML='<div>⚠️ SEARCH UNAVAILABLE<br><br>The index is being rebuilt. This service is temporarily restricted while security hardening completes.<\/div>';
+}
+q.addEventListener("keydown",e=>{if(e.key==="Enter")go();});
+<\/script><\/body><\/html>` },
 
   { name:"Image Search", cat:"Utilities", icon:"🖼", bg:"linear-gradient(145deg,#f472b6,#6d28d9)", code:
 `<!DOCTYPE html><html><head><meta name=viewport content="width=device-width,initial-scale=1"><style>
-body{font-family:sans-serif;background:#0b0d12;margin:0;padding:0 14px;display:flex;align-items:center;justify-content:center;min-height:100vh}
-#warn{background:#7f1d1d;border:1px solid #ef4444;color:#fca5a5;padding:18px 16px;font-size:13px;line-height:1.6;text-align:center;font-weight:600;border-radius:14px}
+body{font-family:sans-serif;background:#0b0d12;margin:0;padding:0 12px 20px;color:#fff}
+#warn{background:#7f1d1d;border:1px solid #ef4444;color:#fca5a5;padding:12px 14px;margin:20px -12px 12px;font-size:12px;line-height:1.5;text-align:center;font-weight:600}
+.bar{display:flex;gap:8px;position:sticky;top:0;background:#0b0d12;padding:4px 0 12px;z-index:5}
+input{flex:1;border:none;border-radius:22px;padding:13px 18px;background:#1a1d26;color:#fff;font-size:15px}
+button{border:none;border-radius:22px;background:#0a84ff;color:#fff;font-weight:bold;padding:0 20px;cursor:pointer}
+#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#grid div{aspect-ratio:1;border-radius:10px;background:#1a1d26;display:flex;align-items:center;justify-content:center;font-size:11px;color:#fca5a5;text-align:center;padding:8px;border:1px solid #ef4444}
 <\/style><\/head><body>
-<div id=warn>⚠️ SECURE DEVELOPMENT BUILD<br><br>Image Search is under active development and is not operational.<br><br>This application is protected software. Attempting to tamper with, reverse-engineer, or exploit it is logged and prohibited. Violators will be permanently locked out of this device.<br><br>Authorized personnel only.<\/div>
-<\/body><\/html>` },
-  
+<div id=warn>⚠️ SECURE DEVELOPMENT BUILD — image index offline during system upgrade. Tampering is logged and prohibited. Authorized personnel only.<\/div>
+<div class=bar><input id=q placeholder="Search images…"><button onclick=go()>Go<\/button><\/div>
+<div id=grid><\/div>
+<script>
+const grid=document.getElementById("grid"),q=document.getElementById("q");
+function go(){
+const s=q.value.trim();if(!s)return;
+let html="";
+for(let i=0;i<6;i++){
+html+='<div>🔒 UNAVAILABLE<br>Index rebuilding<\/div>';
+}
+grid.innerHTML=html;
+}
+q.addEventListener("keydown",e=>{if(e.key==="Enter")go();});
+<\/script><\/body><\/html>` },
+
   { name:"Browser", cat:"Utilities", icon:"🌐", bg:"linear-gradient(145deg,#60a5fa,#1d4ed8)", code:
 `<!DOCTYPE html><html><head><meta name=viewport content="width=device-width,initial-scale=1"><style>
 body{font-family:sans-serif;margin:0;background:#0b0d12;display:flex;flex-direction:column;height:100vh}
@@ -566,8 +623,9 @@ let gallery = JSON.parse(localStorage.getItem("novaui_gallery") || "[]");
 let settings = Object.assign({
   wifi:false, bt:false, dnd:false, airplane:false, brightness:80, volume:60,
   wifiNet:null, wallpaper:0, time24:false, bigText:false, boldText:false,
-  passcodeHash:null, bioEnrolled:false, lightMode:false,
-  badgeAppstore:0, badgeGallery:0
+  passcodeHash:null, passcodeOn:false, passcodeQ:null, passcodeA:null, bioEnrolled:false, lightMode:false,
+  badgeAppstore:0, badgeGallery:0,
+  customWall:null, wallFit:"cover", wallPos:"center"
 }, JSON.parse(localStorage.getItem("novaui_settings") || "{}"));
 function saveSettings(){ localStorage.setItem("novaui_settings", JSON.stringify(settings)); }
 function saveInstalled(){ localStorage.setItem("novaui_installed", JSON.stringify(installed)); }
@@ -591,6 +649,7 @@ function paintBattery(pct, charging){
   const f=document.getElementById("batt-fill");
   f.style.width=pct+"%";
   f.style.background = pct<=20 ? "#ef4444" : "#fff";
+  document.getElementById("lw-batt").textContent = Math.round(pct)+"%";
 }
 if (navigator.getBattery) {
   navigator.getBattery().then(b=>{
@@ -615,19 +674,20 @@ function tick(){
   const d=now.toLocaleDateString([], {weekday:"long", month:"long", day:"numeric"});
   document.getElementById("lock-date").textContent=d;
   document.querySelector("#home-clock .date").textContent=d;
+  document.getElementById("lw-date").textContent=now.toLocaleDateString([], {month:"short", day:"numeric"});
 }
 setInterval(tick,1000); tick();
 
 const lock=document.getElementById("lockscreen"), home=document.getElementById("homescreen"),
   appScreen=document.getElementById("appscreen"), cc=document.getElementById("control-center");
 
-let entered="", unlocked=false;
+let entered="", unlocked=false, forgotMode=false;
 const shield=document.getElementById("lock-shield"), dots=document.getElementById("passcode-dots");
-function needsPasscode(){ return !!settings.passcodeHash; }
+function needsPasscode(){ return settings.passcodeOn && !!settings.passcodeHash; }
 function showShield(on){
   shield.style.display=on?"flex":"none";
   document.getElementById("lock-hint").style.display=on?"none":"";
-  if(on){ entered=""; renderDots(); }
+  if(on){ entered=""; renderDots(); hideForgot(); }
 }
 function renderDots(){
   dots.innerHTML="";
@@ -651,6 +711,36 @@ function buildPad(){
   });
 }
 buildPad();
+
+document.getElementById("forgot-btn").onclick=()=>{
+  if(!settings.passcodeQ){ toast("No security question was set"); return; }
+  forgotMode=true;
+  document.getElementById("forgot-q").textContent=settings.passcodeQ;
+  document.getElementById("forgot-box").style.display="flex";
+  document.getElementById("passcode-pad").style.display="none";
+  document.getElementById("passcode-dots").style.display="none";
+};
+function hideForgot(){
+  forgotMode=false;
+  document.getElementById("forgot-box").style.display="none";
+  document.getElementById("passcode-pad").style.display="grid";
+  document.getElementById("passcode-dots").style.display="flex";
+}
+document.getElementById("forgot-go").onclick=()=>{
+  const a=document.getElementById("forgot-a").value.trim().toLowerCase();
+  if(a && a===String(settings.passcodeA).toLowerCase()){
+    const np=prompt("Verified ✓ Now choose a new 4-digit passcode:");
+    if(np && /^[0-9]{4}$/.test(np)){
+      settings.passcodeHash=hashPC(np); saveSettings();
+      hideForgot(); document.getElementById("forgot-a").value="";
+      toast("Passcode reset — enter it to unlock");
+      entered=""; renderDots();
+    } else toast("Needs exactly 4 digits");
+  } else {
+    toast("Wrong answer");
+    document.getElementById("forgot-a").value="";
+  }
+};
 
 document.getElementById("bio-btn").onclick=async()=>{
   if(!settings.bioEnrolled){ toast("Enroll biometrics in Settings first"); return; }
@@ -770,6 +860,15 @@ function renderApp(id){
   if(id==="appstore") return renderStore(body);
 }
 
+function applyWallpaper(){
+  if(settings.customWall){
+    home.style.background=`center / ${settings.wallFit} ${settings.wallPos} no-repeat url(${settings.customWall})`;
+    home.style.backgroundColor="#000";
+  } else {
+    home.style.background=WALLPAPERS[settings.wallpaper]||WALLPAPERS[0];
+  }
+}
+
 function renderSettings(body){
   body.innerHTML=`
     <div class="section-label">Connections<\/div>
@@ -780,9 +879,11 @@ function renderSettings(body){
     <\/div>
     <div class="section-label">Security<\/div>
     <div class="set-group">
-      <div class="set-row"><span class="ic">🔑<\/span>Passcode <span class="val" id="pc-val"><\/span><div class="toggle ${settings.passcodeHash?"on":""}" id="tg-pass"><\/div><\/div>
+      <div class="set-row"><span class="ic">🔑<\/span>Lock with passcode <span class="val" id="pc-val"><\/span><div class="toggle ${settings.passcodeOn?"on":""}" id="tg-pass"><\/div><\/div>
+      <div class="set-row"><span class="ic">🔄<\/span>Change passcode <button class="install-btn" id="btn-chpc">Change<\/button><\/div>
       <div class="set-row"><span class="ic">🔓<\/span>Biometric unlock <span class="val" id="bio-val"><\/span><div class="toggle ${settings.bioEnrolled?"on":""}" id="tg-bio"><\/div><\/div>
       <div class="set-row"><span class="ic">🔒<\/span>Lock now <button class="install-btn" onclick="relock()">Lock<\/button><\/div>
+      <div class="set-row danger-row"><span class="ic danger-ic" style="background:#ef4444">!<\/span>Factory reset <button class="install-btn danger" id="btn-freset">Reset<\/button><\/div>
     <\/div>
     <div class="section-label">Sounds & Display<\/div>
     <div class="set-group">
@@ -812,7 +913,17 @@ function renderSettings(body){
       <div class="set-row"><span class="ic">☀<\/span>Keep screen awake <div class="toggle" id="tg-wake"><\/div><\/div>
     <\/div>
     <div class="section-label">Wallpaper<\/div>
-    <div class="set-group"><div class="set-row" style="display:block"><button class="install-btn" id="wall-upload" style="width:100%;padding:12px">＋ Custom wallpaper<\/button><\/div><div class="set-row" id="wall-row" style="flex-wrap:wrap"><\/div><\/div>
+    <div class="set-group">
+      <div class="set-row" style="display:block"><button class="install-btn" id="wall-upload" style="width:100%;padding:12px">＋ Custom wallpaper<\/button>
+        <div id="wall-adjust" style="display:none;margin-top:10px">
+          <div style="color:var(--muted);font-size:12px;margin:6px 0 4px">Position<\/div>
+          <div id="wall-pos-row" style="display:flex;gap:6px;flex-wrap:wrap"><\/div>
+          <div style="color:var(--muted);font-size:12px;margin:8px 0 4px">Fit<\/div>
+          <div id="wall-fit-row" style="display:flex;gap:6px"><\/div>
+        <\/div>
+      <\/div>
+      <div class="set-row" id="wall-row" style="flex-wrap:wrap"><\/div>
+    <\/div>
     <div class="section-label">Storage<\/div>
     <div class="set-group"><div class="set-row" style="display:block">
       <div style="display:flex;justify-content:space-between"><span>Internal storage<\/span><span style="color:var(--muted)">${fmtMB(usedMB())} of 128 GB<\/span><\/div>
@@ -847,18 +958,46 @@ function renderSettings(body){
     simCharging=!simCharging; this.classList.toggle("on");
     toast(simCharging?"Charging ⚡":"On battery"); };
 
+  function askCurrent(){
+    const c=prompt("Enter your CURRENT passcode to continue:");
+    return c!==null && hashPC(c)===settings.passcodeHash;
+  }
+  function setNewPasscode(){
+    const p1=prompt("Enter a new 4-digit passcode:");
+    if(!p1 || !/^[0-9]{4}$/.test(p1)){ toast("Needs exactly 4 digits"); return false; }
+    const p2=prompt("Re-enter to confirm:");
+    if(p1!==p2){ toast("Passcodes didn't match"); return false; }
+    const q=prompt("Set a SECURITY QUESTION (used for 'Forgot password'):");
+    if(!q){ toast("Security question required"); return false; }
+    const a=prompt("Answer for that question:");
+    if(!a){ toast("Answer required"); return false; }
+    settings.passcodeHash=hashPC(p1);
+    settings.passcodeQ=q; settings.passcodeA=a;
+    saveSettings(); return true;
+  }
   document.getElementById("tg-pass").onclick=function(){
-    if(settings.passcodeHash){
-      settings.passcodeHash=null; saveSettings(); this.classList.remove("on"); updateVals();
-      toast("Passcode removed");
+    if(settings.passcodeOn){
+      if(!askCurrent()){ toast("Wrong passcode"); return; }
+      settings.passcodeOn=false; saveSettings();
+      this.classList.remove("on"); updateVals(); toast("Passcode lock disabled");
     } else {
-      const p1=prompt("Enter a new 4-digit passcode:");
-      if(!p1 || !/^[0-9]{4}$/.test(p1)){ toast("Cancelled — needs exactly 4 digits"); return; }
-      const p2=prompt("Re-enter to confirm:");
-      if(p1!==p2){ toast("Passcodes didn't match"); return; }
-      settings.passcodeHash=hashPC(p1); saveSettings();
-      this.classList.add("on"); updateVals(); toast("Passcode set ✓");
+      if(setNewPasscode()){
+        settings.passcodeOn=true; saveSettings();
+        this.classList.add("on"); updateVals();
+        toast("Passcode lock enabled ✓");
+      }
     }
+  };
+  document.getElementById("btn-chpc").onclick=function(){
+    if(!settings.passcodeHash){ toast("No passcode set yet — turn on the lock first"); return; }
+    if(!askCurrent()){ toast("Wrong passcode"); return; }
+    if(setNewPasscode()){ updateVals(); toast("Passcode changed ✓"); }
+  };
+  document.getElementById("btn-freset").onclick=function(){
+    if(settings.passcodeHash && !askCurrent()){ toast("Wrong passcode — reset cancelled"); return; }
+    if(!confirm("Erase ALL data and settings? This cannot be undone.")) return;
+    localStorage.clear();
+    location.reload();
   };
   document.getElementById("tg-bio").onclick=async function(){
     if(settings.bioEnrolled){
@@ -886,22 +1025,44 @@ function renderSettings(body){
     inp.onchange=()=>{ const f=inp.files[0]; if(!f)return;
       const r=new FileReader();
       r.onload=()=>{ settings.customWall=r.result; saveSettings();
-        home.style.background=`center/cover url(${r.result})`;
+        applyWallpaper();
+        document.getElementById("wall-adjust").style.display="block";
         toast("Custom wallpaper set ✓"); };
       r.readAsDataURL(f); };
     inp.click();
   };
+  if(settings.customWall) document.getElementById("wall-adjust").style.display="block";
+  const posRow=document.getElementById("wall-pos-row"), fitRow=document.getElementById("wall-fit-row");
+  const POSITIONS=[["center","Center"],["top","Top"],["bottom","Bottom"],["left","Left"],["right","Right"]];
+  const FITS=[["cover","Fill"],["contain","Fit whole"],["100% 100%","Stretch"]];
+  function buildAdj(){
+    posRow.innerHTML=""; fitRow.innerHTML="";
+    POSITIONS.forEach(p=>{
+      const b=document.createElement("button"); b.className="install-btn"+(settings.wallPos===p[0]?"":" installed");
+      b.textContent=p[1]; b.style.padding="7px 12px";
+      b.onclick=()=>{ settings.wallPos=p[0]; saveSettings(); applyWallpaper(); buildAdj(); };
+      posRow.appendChild(b);
+    });
+    FITS.forEach(f=>{
+      const b=document.createElement("button"); b.className="install-btn"+(settings.wallFit===f[0]?"":" installed");
+      b.textContent=f[1]; b.style.padding="7px 12px";
+      b.onclick=()=>{ settings.wallFit=f[0]; saveSettings(); applyWallpaper(); buildAdj(); };
+      fitRow.appendChild(b);
+    });
+  }
+  buildAdj();
   const wr=document.getElementById("wall-row");
   WALLPAPERS.forEach((w,i)=>{
     const sw=document.createElement("div");
-    sw.style.cssText=`width:56px;height:56px;border-radius:16px;background:${w};cursor:pointer;border:3px solid ${settings.wallpaper===i?"var(--brand-color)":"transparent"}`;
-    sw.onclick=()=>{ settings.wallpaper=i; delete settings.customWall; saveSettings();
-      home.style.background=w;
+    sw.style.cssText=`width:56px;height:56px;border-radius:16px;background:${w};cursor:pointer;border:3px solid ${!settings.customWall&&settings.wallpaper===i?"var(--brand-color)":"transparent"}`;
+    sw.onclick=()=>{ settings.wallpaper=i; settings.customWall=null; saveSettings();
+      applyWallpaper();
+      document.getElementById("wall-adjust").style.display="none";
       [...wr.children].forEach(c=>c.style.borderColor="transparent");
       sw.style.borderColor="var(--brand-color)"; };
     wr.appendChild(sw);
   });
-  home.style.background = settings.customWall ? `center/cover url(${settings.customWall})` : WALLPAPERS[settings.wallpaper];
+  applyWallpaper();
   applyBrightness(); applyAccessibility(); applyLightMode();
   updateVals(); updateStatusIcons(); syncCC();
   const wk=document.getElementById("tg-wake");
@@ -914,7 +1075,7 @@ function renderSettings(body){
     } else if(wakeLock){ await wakeLock.release(); toast("Screen can sleep again"); }
   };
   function updateVals(){
-    document.getElementById("pc-val").textContent=settings.passcodeHash?"On":"Off";
+    document.getElementById("pc-val").textContent=settings.passcodeOn?"On":"Off";
     document.getElementById("bio-val").textContent=settings.bioEnrolled?"Enrolled":"Off";
     document.getElementById("wifi-val").textContent=settings.wifi?(settings.wifiNet||"Not connected"):"Off";
     document.getElementById("bt-val").textContent=settings.bt?"On":"Off";
@@ -1342,6 +1503,7 @@ updateStatusIcons();
 applyBrightness();
 applyAccessibility();
 applyLightMode();
+applyWallpaper();
 </script>
 </body>
 </html>
