@@ -9,7 +9,7 @@
 <title>NovaUI</title>
 <style>
   :root {
-    --brand-color:#0a84ff; --accent2:#5e5ce6;
+    --brand-color:#0a84ff;
     --bg:#000000; --surface:#16181d; --surface2:#23262e;
     --text:#f5f5f7; --muted:#8e8e93; --radius:22px;
   }
@@ -22,7 +22,7 @@
   body.light #lock-clock { color:var(--text); }
   body.light .app span, body.light #home-clock .date, body.light #lock-date { color:var(--muted); text-shadow:none; }
   body.light .toggle { background:#d1d1d6; }
-  body.light .set-row, body.light .net-row { color:var(--text); }
+  body.light .set-row { color:var(--text); }
   body.light .install-btn.installed { background:#d1d1d6; color:#6e6e73; }
   body.light .app-icon, body.light .store-icon { box-shadow:inset 0 1px 0 rgba(255,255,255,.4), 0 6px 16px rgba(0,0,0,.15); }
   body.light #dock { background:rgba(0,0,0,.06); }
@@ -74,7 +74,6 @@
     backdrop-filter:blur(10px); }
   .pc-key:active { background:rgba(255,255,255,.3); }
   #forgot-btn { border:none; background:none; color:var(--muted); font-size:13px; cursor:pointer; }
-  #bio-btn { border:none; background:none; color:var(--brand-color); font-size:15px; cursor:pointer; font-weight:500; }
   #forgot-box { display:none; flex-direction:column; align-items:center; gap:10px; margin-top:8px; }
   #forgot-q { color:var(--text); font-size:14px; font-weight:600; text-align:center; max-width:260px; }
   #forgot-a { border:none; border-radius:14px; padding:11px 16px; background:rgba(255,255,255,.12);
@@ -137,11 +136,6 @@
   .storage-fill { height:100%; background:#30d158; transition:width .5s; }
   .danger-row { color:#ff6b60 !important; }
 
-  #note-input { width:100%; height:100%; min-height:380px; background:var(--surface);
-    color:var(--text); border:none; border-radius:var(--radius); padding:18px;
-    font-size:15px; line-height:1.6; resize:none; outline:none; font-family:inherit; }
-  #note-status { color:var(--muted); font-size:12px; text-align:right; padding:8px 4px; }
-
   #calc-display { padding:20px 8px 8px; text-align:right; }
   #calc-expr { color:var(--muted); font-size:16px; min-height:20px; word-break:break-all; }
   #calc-result { color:var(--text); font-size:64px; font-weight:200; margin-top:4px; word-break:break-all; }
@@ -154,7 +148,6 @@
 
   .gallery-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
   .gallery-item { aspect-ratio:1; border-radius:10px; cursor:pointer; }
-  .gallery-img-full { width:100%; border-radius:var(--radius); margin-top:10px; }
   #upload-btn { display:block; width:100%; padding:14px; border:none; border-radius:var(--radius);
     background:var(--surface); color:var(--brand-color); font-size:15px; font-weight:600; cursor:pointer; margin-bottom:12px; }
 
@@ -186,22 +179,12 @@
   #game-bar { display:flex; align-items:center; gap:10px; padding:12px 16px; background:var(--surface); color:var(--text); }
   #game-frame { flex:1; border:none; background:#fff; }
 
-  .modal { position:absolute; inset:0; background:rgba(0,0,0,.55); z-index:70;
-    display:none; justify-content:center; align-items:center; backdrop-filter:blur(4px); }
-  .modal.open { display:flex; }
-  .modal-card { background:var(--surface2); border-radius:var(--radius); width:85%;
-    max-width:340px; max-height:70%; overflow-y:auto; padding:20px; }
-  .modal-card h3 { color:var(--text); margin-bottom:12px; font-size:17px; }
-  .net-row { display:flex; align-items:center; gap:10px; padding:13px 6px; color:var(--text);
-    font-size:14px; border-bottom:1px solid rgba(255,255,255,.06); cursor:pointer; }
-  .net-row small { color:var(--muted); margin-left:auto; }
-
   #control-center { position:absolute; top:0; left:0; right:0; z-index:65;
     background:rgba(28,28,32,.88); backdrop-filter:blur(40px) saturate(1.8);
     border-radius:0 0 38px 38px; padding:58px 18px 26px;
     transform:translateY(-110%); transition:transform .4s cubic-bezier(.32,.72,.28,1); }
   #control-center.open { transform:translateY(0); }
-  .cc-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:16px; }
+  .cc-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:16px; }
   .cc-tile { background:rgba(255,255,255,.1); border-radius:20px; height:66px;
     display:flex; flex-direction:column; align-items:center; justify-content:center;
     gap:4px; color:var(--text); font-size:10.5px; cursor:pointer; font-weight:600; }
@@ -228,7 +211,6 @@
     <span id="sb-time">--:--</span>
     <div class="right">
       <span id="sb-wifi" style="display:none">📶</span>
-      <span id="sb-bt" style="display:none">🔵</span>
       <span class="batt"><div class="batt-fill" id="batt-fill"></div></span>
       <span id="batt-pct">78%</span>
       <span id="cc-chevron">▲</span>
@@ -250,9 +232,8 @@
         <div id="forgot-q"></div>
         <input id="forgot-a" placeholder="Your answer">
         <button class="install-btn" id="forgot-go">Verify</button>
-        <button id="forgot-btn" onclick="hideForgot()">Cancel</button>
+        <button class="install-btn installed" onclick="hideForgot()">Cancel</button>
       </div>
-      <button id="bio-btn">🔓 Face ID / Touch ID</button>
     </div>
     <div id="lock-bottom">
       <div id="lock-hint">Swipe up to unlock</div>
@@ -277,9 +258,8 @@
   <div id="control-center">
     <div class="cc-grid">
       <div class="cc-tile" id="cc-wifi"><span class="big">📶</span>Wi-Fi</div>
-      <div class="cc-tile" id="cc-bt"><span class="big">🔵</span>Bluetooth</div>
       <div class="cc-tile" id="cc-dnd"><span class="big">🌙</span>DND</div>
-      <div class="cc-tile" id="cc-flash"><span class="big">🔦</span>Flash</div>
+      <div class="cc-tile" id="cc-shot"><span class="big">📷</span>Shot</div>
     </div>
     <div class="cc-slider">☀️<input type="range" id="cc-bright" min="10" max="100" value="80"></div>
     <button class="cc-close" id="cc-close">Close</button>
@@ -294,27 +274,19 @@
     <iframe id="game-frame" sandbox="allow-scripts allow-same-origin allow-forms"></iframe>
   </div>
 
-  <div class="modal" id="wifi-modal">
-    <div class="modal-card"><h3>Wi-Fi Networks</h3><div id="wifi-list"></div></div>
-  </div>
-  <div class="modal" id="bt-modal">
-    <div class="modal-card"><h3>Available Devices</h3><div id="bt-list"></div></div>
-  </div>
-
   <div class="toast" id="toast"></div>
   <div id="home-indicator"></div>
 </div>
 
 <script>
 const BRAND = "NovaUI";
-const BRAND_VERSION = "One 9.0";
+const BRAND_VERSION = "One 10.0";
 const BRAND_LOGO = "🌌";
 const TOTAL_STORAGE_MB = 131072;
 
 const SW=`<svg viewBox='0 0 24 24' width='26' height='26' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>`;
 const ICON_SVG={
 "Settings":SW+"<circle cx='12' cy='12' r='3.5'/><path d='M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1'/><\/svg>",
-"Notes":SW+"<rect x='4' y='3' width='16' height='18' rx='3'/><path d='M8 8h8M8 12h8M8 16h5'/><\/svg>",
 "Camera":SW+"<rect x='3' y='6' width='18' height='14' rx='3'/><circle cx='12' cy='13' r='4'/><path d='M8.5 6l1.5-2h4l1.5 2'/><\/svg>",
 "Gallery":SW+"<rect x='3' y='4' width='18' height='16' rx='3'/><circle cx='9' cy='9.5' r='1.6' fill='white' stroke='none'/><path d='M4 18l5-6 4 5 3-3 4 4'/><\/svg>",
 "Calculator":SW+"<rect x='4' y='3' width='16' height='18' rx='3'/><path d='M8 7h8'/><path d='M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01' stroke-width='2.6'/><\/svg>",
@@ -325,10 +297,7 @@ const ICON_SVG={
 "Browser":SW+"<circle cx='12' cy='12' r='9'/><path d='M3 12h18M12 3c3 3.5 3 14 0 18M12 3c-3 3.5-3 14 0 18'/><\/svg>",
 "Paint":SW+"<path d='M4 20c.8-3.8 2.8-5.8 6.5-7.8L17 4.5l2.5 2.5-7.7 6.5C9.8 17.2 7.8 19.2 4 20z'/><\/svg>",
 "Nova Chat":SW+"<path d='M4 6a3 3 0 013-3h10a3 3 0 013 3v7a3 3 0 01-3 3H9.5L4.5 20z' fill='white' stroke='none'/><\/svg>",
-"Tap Rush":SW+"<path d='M13 2L4 14h6l-1 8 9-12h-6z' fill='white' stroke='none'/><\/svg>",
-"Dice Roller":SW+"<rect x='4' y='4' width='16' height='16' rx='4'/><path d='M9 9h.01M15 9h.01M9 15h.01M15 15h.01M12 12h.01' stroke-width='2.6'/><\/svg>",
-"Nova Search":SW+"<circle cx='11' cy='11' r='7'/><path d='M21 21l-4.5-4.5'/><\/svg>",
-"Image Search":SW+"<rect x='3' y='4' width='18' height='16' rx='3'/><circle cx='9' cy='9.5' r='1.6' fill='white' stroke='none'/><path d='M4 18l5-6 4 5 3-3 4 4'/><\/svg>"
+"Tap Rush":SW+"<path d='M13 2L4 14h6l-1 8 9-12h-6z' fill='white' stroke='none'/><\/svg>"
 };
 
 const STORE = [
@@ -342,25 +311,6 @@ body{font-family:sans-serif;background:#111;color:#fff;text-align:center;padding
 <script>
 let score=0,time=10,go=false;
 btn.onclick=()=>{if(!go){go=true;let iv=setInterval(()=>{time--;t.textContent="Time: "+time;if(time<=0){clearInterval(iv);go=false;alert("Final score: "+score);score=0;time=10;s.textContent="Score: 0";t.textContent="Time: 10";}},1000);}score++;s.textContent="Score: "+score;};
-<\/script><\/body><\/html>` },
-
-  { name:"Dice Roller", cat:"Games", icon:"🎲", bg:"linear-gradient(145deg,#f87171,#b91c1c)", code:
-`<!DOCTYPE html><html><head><meta name=viewport content="width=device-width,initial-scale=1"><style>
-body{font-family:sans-serif;background:#1a0505;color:#fff;text-align:center;padding-top:50px}
-#die{font-size:110px;margin:30px 0}
-button{border:none;border-radius:20px;padding:16px 40px;font-size:18px;font-weight:bold;background:#dc2626;color:#fff;cursor:pointer}
-#hist{color:#999;margin-top:20px;font-size:14px}
-<\/style><\/head><body>
-<h1>Dice Roller<\/h1>
-<div id=die>🎲<\/div>
-<button onclick=roll()>Roll<\/button>
-<p id=hist><\/p>
-<script>
-const faces=["⚀","⚁","⚂","⚃","⚄","⚅"];
-const hist=[];
-function roll(){const n=1+Math.floor(Math.random()*6);
-die.textContent=faces[n-1];hist.unshift(n);if(hist.length>8)hist.pop();
-document.getElementById("hist").textContent="History: "+hist.join(", ");if(navigator.vibrate)navigator.vibrate(60);}
 <\/script><\/body><\/html>` },
 
   { name:"Clock", cat:"Utilities", icon:"⏰", bg:"linear-gradient(145deg,#4b5563,#1f2937)", code:
@@ -466,54 +416,6 @@ function move(n){m+=n;if(m<0){m=11;y--;}if(m>11){m=0;y++;}draw();}
 draw();
 <\/script><\/body><\/html>` },
 
-  { name:"Nova Search", cat:"Utilities", icon:"🔍", bg:"linear-gradient(145deg,#f87171,#b91c1c)", code:
-`<!DOCTYPE html><html><head><meta name=viewport content="width=device-width,initial-scale=1"><style>
-body{font-family:sans-serif;background:#0b0d12;margin:0;padding:0 14px 20px;color:#fff}
-#warn{background:#7f1d1d;border:1px solid #ef4444;color:#fca5a5;padding:12px 14px;margin:20px -14px 12px;font-size:12px;line-height:1.5;text-align:center;font-weight:600}
-.bar{display:flex;gap:8px;position:sticky;top:0;background:#0b0d12;padding:4px 0 12px}
-input{flex:1;border:none;border-radius:22px;padding:13px 18px;background:#1a1d26;color:#fff;font-size:15px}
-button{border:none;border-radius:22px;background:#0a84ff;color:#fff;font-weight:bold;padding:0 20px;cursor:pointer}
-#out{display:flex;align-items:center;justify-content:center;min-height:60vh}
-#out div{background:#1a1d26;border-radius:18px;padding:18px 16px;font-size:13px;line-height:1.6;text-align:center;font-weight:600;color:#fca5a5;border:1px solid #ef4444;max-width:300px}
-<\/style><\/head><body>
-<div id=warn>⚠️ SECURE DEVELOPMENT BUILD — search backend offline during system upgrade. Tampering is logged and prohibited. Authorized personnel only.<\/div>
-<div class=bar><input id=q placeholder="Search the web…"><button onclick=go()>Search<\/button><\/div>
-<div id=out><\/div>
-<script>
-const out=document.getElementById("out"),q=document.getElementById("q");
-function go(){
-const s=q.value.trim();if(!s)return;
-out.innerHTML='<div>⚠️ SEARCH UNAVAILABLE<br><br>The index is being rebuilt. This service is temporarily restricted while security hardening completes.<\/div>';
-}
-q.addEventListener("keydown",e=>{if(e.key==="Enter")go();});
-<\/script><\/body><\/html>` },
-
-  { name:"Image Search", cat:"Utilities", icon:"🖼", bg:"linear-gradient(145deg,#f472b6,#6d28d9)", code:
-`<!DOCTYPE html><html><head><meta name=viewport content="width=device-width,initial-scale=1"><style>
-body{font-family:sans-serif;background:#0b0d12;margin:0;padding:0 12px 20px;color:#fff}
-#warn{background:#7f1d1d;border:1px solid #ef4444;color:#fca5a5;padding:12px 14px;margin:20px -12px 12px;font-size:12px;line-height:1.5;text-align:center;font-weight:600}
-.bar{display:flex;gap:8px;position:sticky;top:0;background:#0b0d12;padding:4px 0 12px;z-index:5}
-input{flex:1;border:none;border-radius:22px;padding:13px 18px;background:#1a1d26;color:#fff;font-size:15px}
-button{border:none;border-radius:22px;background:#0a84ff;color:#fff;font-weight:bold;padding:0 20px;cursor:pointer}
-#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-#grid div{aspect-ratio:1;border-radius:10px;background:#1a1d26;display:flex;align-items:center;justify-content:center;font-size:11px;color:#fca5a5;text-align:center;padding:8px;border:1px solid #ef4444}
-<\/style><\/head><body>
-<div id=warn>⚠️ SECURE DEVELOPMENT BUILD — image index offline during system upgrade. Tampering is logged and prohibited. Authorized personnel only.<\/div>
-<div class=bar><input id=q placeholder="Search images…"><button onclick=go()>Go<\/button><\/div>
-<div id=grid><\/div>
-<script>
-const grid=document.getElementById("grid"),q=document.getElementById("q");
-function go(){
-const s=q.value.trim();if(!s)return;
-let html="";
-for(let i=0;i<6;i++){
-html+='<div>🔒 UNAVAILABLE<br>Index rebuilding<\/div>';
-}
-grid.innerHTML=html;
-}
-q.addEventListener("keydown",e=>{if(e.key==="Enter")go();});
-<\/script><\/body><\/html>` },
-
   { name:"Browser", cat:"Utilities", icon:"🌐", bg:"linear-gradient(145deg,#60a5fa,#1d4ed8)", code:
 `<!DOCTYPE html><html><head><meta name=viewport content="width=device-width,initial-scale=1"><style>
 body{font-family:sans-serif;margin:0;background:#0b0d12;display:flex;flex-direction:column;height:100vh}
@@ -523,19 +425,19 @@ button{border:none;border-radius:12px;background:#3e8ef7;color:#fff;font-weight:
 iframe{flex:1;border:none;background:#fff}
 p{color:#888;text-align:center;padding:12px}
 <\/style><\/head><body>
-<div class=bar><input id=u placeholder="Enter a website (example.com)"><button onclick=go()>Go<\/button><button onclick=out()>↗<\/button><\/div>
+<div class=bar><input id=u placeholder="Enter a website (example.com)"><button onclick=go()>Go<\/button><\/div>
 <iframe id=f src="https://example.com"><\/iframe>
-<p>Note: some big sites (Google, YouTube) block being shown inside other apps — use ↗ to open those in a real tab.<\/p>
+<p>Note: some big sites block being shown inside other apps.<\/p>
 <script>
 function go(){let v=u.value.trim();if(!v)return;
 if(!v.startsWith("http"))v="https://"+v;f.src=v;}
-function out(){let v=u.value.trim();if(!v)return;
-if(!v.startsWith("http"))v="https://"+v;open(v,"_blank");}
 u.addEventListener("keydown",e=>{if(e.key==="Enter")go();});
 <\/script><\/body><\/html>` },
 
   { name:"Nova Chat", cat:"Social", icon:"💬", bg:"linear-gradient(145deg,#4ade80,#15803d)", code:
-`<!DOCTYPE html><html><head><meta name=viewport content="width=device-width,initial-scale=1"><style>
+`<!DOCTYPE html><html><head><meta name=viewport content="width=device-width,initial-scale=1">
+<script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"><\/script>
+<style>
 body{font-family:sans-serif;background:#0b0d12;margin:0;display:flex;flex-direction:column;height:100vh}
 #hdr{display:flex;gap:8px;padding:10px;background:#1a1d26}
 input{border:none;border-radius:20px;padding:12px 16px;background:#2a2f3c;color:#fff;font-size:14px}
@@ -554,31 +456,34 @@ button{border:none;border-radius:50%;width:44px;background:#0a84ff;color:#fff;fo
 <div id=chat><\/div>
 <div class=bar><input id=i placeholder="Message…"><button onclick=send()>➤<\/button><\/div>
 <script>
-let es=null,room="",name=localStorage.getItem("novachat_name")||"";
+let client=null,room="",name=localStorage.getItem("novachat_name")||"";
 const chat=document.getElementById("chat"),i=document.getElementById("i");
 function add(t,w){const d=document.createElement("div");d.className="m "+w;d.textContent=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;}
 function join(){
 room=document.getElementById("room").value.trim().toLowerCase().replace(/[^a-z0-9-]/g,"");
 if(!room){add("Type a room code first","sys");return;}
 if(!name){name=prompt("Your display name:")||"Anon";localStorage.setItem("novachat_name",name);}
-if(es)es.close();
-add("Joined room '"+room+"' as "+name+". Share this room code with your friend — they type the same code on their device.","sys");
-es=new EventSource("https://ntfy.sh/novachat-"+room+"/sse");
-es.onmessage=e=>{
+if(client)client.end(true);
+add("Joining room '"+room+"' as "+name+"…","sys");
+client=mqtt.connect("wss://broker.emqx.io:8084/mqtt",{clientId:"novaui-"+Math.random().toString(16).slice(2)});
+client.on("connect",()=>{
+client.subscribe("novachat/"+room+"/#");
+add("Connected ✓ — share the room code with your friend","sys");
+});
+client.on("message",(topic,payload)=>{
 try{
-const d=JSON.parse(e.data);
-if(d.event)return;
-const mine=d.title===name;
-add(mine?d.message:(d.title||"Friend")+": "+d.message, mine?"me":"them");
-if(!mine&&navigator.vibrate)navigator.vibrate(80);
-}catch(err){}
-};
-add("Connected ✓","sys");
+const d=JSON.parse(payload.toString());
+if(d.from===name)return;
+add(d.from+": "+d.text,"them");
+if(navigator.vibrate)navigator.vibrate(80);
+}catch(e){}
+});
+client.on("error",()=>add("Connection error — try again","sys"));
 }
 function send(){const t=i.value.trim();if(!t)return;
-if(!es){add("Join a room first","sys");return;}
-fetch("https://ntfy.sh/novachat-"+room,{method:"POST",body:t,headers:{"Title":name}});
-i.value="";}
+if(!client||!client.connected){add("Join a room first","sys");return;}
+client.publish("novachat/"+room+"/msgs",JSON.stringify({from:name,text:t}));
+add(t,"me");i.value="";}
 i.addEventListener("keydown",e=>{if(e.key==="Enter")send();});
 <\/script><\/body><\/html>` },
 
@@ -611,7 +516,6 @@ addEventListener("pointerup",()=>down=false);
 
 const BASE_APPS = [
   { id:"settings",   name:"Settings",   icon:"⚙", bg:"linear-gradient(145deg,#9ca3af,#4b5563)", inDock:false },
-  { id:"notes",      name:"Notes",      icon:"✎", bg:"linear-gradient(145deg,#fde047,#ca8a04)", inDock:false },
   { id:"camera",     name:"Camera",     icon:"◉", bg:"linear-gradient(145deg,#6b7280,#111827)", inDock:true  },
   { id:"gallery",    name:"Gallery",    icon:"❁", bg:"linear-gradient(145deg,#f472b6,#a21caf)", inDock:true  },
   { id:"calculator", name:"Calculator", icon:"÷", bg:"linear-gradient(145deg,#34d399,#065f46)", inDock:true  },
@@ -620,10 +524,11 @@ const BASE_APPS = [
 
 let installed = JSON.parse(localStorage.getItem("novaui_installed") || "[]");
 let gallery = JSON.parse(localStorage.getItem("novaui_gallery") || "[]");
+let videoClips=[];
 let settings = Object.assign({
-  wifi:false, bt:false, dnd:false, airplane:false, brightness:80, volume:60,
+  wifi:false, dnd:false, brightness:80, volume:60,
   wifiNet:null, wallpaper:0, time24:false, bigText:false, boldText:false,
-  passcodeHash:null, passcodeOn:false, passcodeQ:null, passcodeA:null, bioEnrolled:false, lightMode:false,
+  passcodeHash:null, passcodeQ:null, passcodeA:null, lightMode:false,
   badgeAppstore:0, badgeGallery:0,
   customWall:null, wallFit:"cover", wallPos:"center"
 }, JSON.parse(localStorage.getItem("novaui_settings") || "{}"));
@@ -643,7 +548,6 @@ function usedMB(){ return installed.reduce((s,id)=>{ const it=STORE.find(g=>g.na
   return s + (it ? itemSizeMB(it) : 0); }, 0); }
 function hashPC(p){ let h=0; for(let i=0;i<p.length;i++){ h=(h*31+p.charCodeAt(i))>>>0; } return h; }
 
-let simLevel=0.78, simCharging=false;
 function paintBattery(pct, charging){
   document.getElementById("batt-pct").textContent = Math.round(pct)+"%"+(charging?" ⚡":"");
   const f=document.getElementById("batt-fill");
@@ -651,19 +555,12 @@ function paintBattery(pct, charging){
   f.style.background = pct<=20 ? "#ef4444" : "#fff";
   document.getElementById("lw-batt").textContent = Math.round(pct)+"%";
 }
+paintBattery(78, false);
 if (navigator.getBattery) {
   navigator.getBattery().then(b=>{
     const u=()=>paintBattery(b.level*100, b.charging);
     b.addEventListener("levelchange",u); b.addEventListener("chargingchange",u); u();
   });
-} else {
-  paintBattery(simLevel*100, simCharging);
-  setInterval(()=>{
-    simLevel += simCharging ? 0.011 : -0.011;
-    simLevel = Math.max(0, Math.min(1, simLevel));
-    if (simLevel<=0.20 && !simCharging) toast("Low battery 🔋");
-    paintBattery(simLevel*100, simCharging);
-  }, 30000);
 }
 function tick(){
   const now=new Date();
@@ -681,9 +578,9 @@ setInterval(tick,1000); tick();
 const lock=document.getElementById("lockscreen"), home=document.getElementById("homescreen"),
   appScreen=document.getElementById("appscreen"), cc=document.getElementById("control-center");
 
-let entered="", unlocked=false, forgotMode=false;
+let entered="", unlocked=false;
 const shield=document.getElementById("lock-shield"), dots=document.getElementById("passcode-dots");
-function needsPasscode(){ return settings.passcodeOn && !!settings.passcodeHash; }
+function needsPasscode(){ return !!settings.passcodeHash; }
 function showShield(on){
   shield.style.display=on?"flex":"none";
   document.getElementById("lock-hint").style.display=on?"none":"";
@@ -714,14 +611,12 @@ buildPad();
 
 document.getElementById("forgot-btn").onclick=()=>{
   if(!settings.passcodeQ){ toast("No security question was set"); return; }
-  forgotMode=true;
   document.getElementById("forgot-q").textContent=settings.passcodeQ;
   document.getElementById("forgot-box").style.display="flex";
   document.getElementById("passcode-pad").style.display="none";
   document.getElementById("passcode-dots").style.display="none";
 };
 function hideForgot(){
-  forgotMode=false;
   document.getElementById("forgot-box").style.display="none";
   document.getElementById("passcode-pad").style.display="grid";
   document.getElementById("passcode-dots").style.display="flex";
@@ -741,21 +636,6 @@ document.getElementById("forgot-go").onclick=()=>{
     document.getElementById("forgot-a").value="";
   }
 };
-
-document.getElementById("bio-btn").onclick=async()=>{
-  if(!settings.bioEnrolled){ toast("Enroll biometrics in Settings first"); return; }
-  if(!window.PublicKeyCredential){ toast("Biometrics not supported in this browser"); return; }
-  try{
-    await navigator.credentials.get({ publicKey:{
-      challenge:new Uint8Array(32),
-      allowCredentials:[{ type:"public-key", id:base64ToBuf(settings.bioCredId) }],
-      userVerification:"required", timeout:30000
-    }});
-    doUnlock();
-  }catch(e){ toast("Biometric auth failed or was cancelled"); }
-};
-function bufToBase64(buf){ return btoa(String.fromCharCode(...new Uint8Array(buf))); }
-function base64ToBuf(b64){ return Uint8Array.from(atob(b64), c=>c.charCodeAt(0)).buffer; }
 
 function tryUnlock(){ if(needsPasscode()) showShield(true); else doUnlock(); }
 function doUnlock(){ unlocked=true; showShield(false);
@@ -847,13 +727,11 @@ function toast(msg){
 buildGrid();
 function updateStatusIcons(){
   document.getElementById("sb-wifi").style.display=settings.wifi?"":"none";
-  document.getElementById("sb-bt").style.display=settings.bt?"":"none";
 }
 
 function renderApp(id){
   const body=document.getElementById("app-body"); body.innerHTML="";
   if(id==="settings") return renderSettings(body);
-  if(id==="notes") return renderNotes(body);
   if(id==="calculator") return renderCalc(body);
   if(id==="camera") return renderCamera(body);
   if(id==="gallery") return renderGallery(body);
@@ -862,8 +740,12 @@ function renderApp(id){
 
 function applyWallpaper(){
   if(settings.customWall){
-    home.style.background=`center / ${settings.wallFit} ${settings.wallPos} no-repeat url(${settings.customWall})`;
-    home.style.backgroundColor="#000";
+    home.style.background=`#000 center no-repeat url(${settings.customWall})`;
+    home.style.backgroundSize = settings.wallFit==="100% 100%" ? "100% 100%" : settings.wallFit;
+    home.style.backgroundPosition = settings.wallPos==="left" ? "left center"
+      : settings.wallPos==="right" ? "right center"
+      : settings.wallPos==="top" ? "center top"
+      : settings.wallPos==="bottom" ? "center bottom" : "center";
   } else {
     home.style.background=WALLPAPERS[settings.wallpaper]||WALLPAPERS[0];
   }
@@ -873,17 +755,14 @@ function renderSettings(body){
   body.innerHTML=`
     <div class="section-label">Connections<\/div>
     <div class="set-group">
-      <div class="set-row"><span class="ic">✈<\/span>Airplane mode <div class="toggle ${settings.airplane?"on":""}" id="tg-air"><\/div><\/div>
-      <div class="set-row"><span class="ic">📶<\/span>Wi-Fi <span class="val" id="wifi-val"><\/span><div class="toggle ${settings.wifi?"on":""}" id="tg-wifi"><\/div><\/div>
-      <div class="set-row"><span class="ic">🔵<\/span>Bluetooth <span class="val" id="bt-val"><\/span><div class="toggle ${settings.bt?"on":""}" id="tg-bt"><\/div><\/div>
+      <div class="set-row"><span class="ic">📶<\/span>Wi-Fi <span class="val" id="wifi-val"><\/span><\/div>
     <\/div>
     <div class="section-label">Security<\/div>
     <div class="set-group">
-      <div class="set-row"><span class="ic">🔑<\/span>Lock with passcode <span class="val" id="pc-val"><\/span><div class="toggle ${settings.passcodeOn?"on":""}" id="tg-pass"><\/div><\/div>
+      <div class="set-row"><span class="ic">🔑<\/span>Lock with passcode <span class="val" id="pc-val"><\/span><div class="toggle ${settings.passcodeHash?"on":""}" id="tg-pass"><\/div><\/div>
       <div class="set-row"><span class="ic">🔄<\/span>Change passcode <button class="install-btn" id="btn-chpc">Change<\/button><\/div>
-      <div class="set-row"><span class="ic">🔓<\/span>Biometric unlock <span class="val" id="bio-val"><\/span><div class="toggle ${settings.bioEnrolled?"on":""}" id="tg-bio"><\/div><\/div>
       <div class="set-row"><span class="ic">🔒<\/span>Lock now <button class="install-btn" onclick="relock()">Lock<\/button><\/div>
-      <div class="set-row danger-row"><span class="ic danger-ic" style="background:#ef4444">!<\/span>Factory reset <button class="install-btn danger" id="btn-freset">Reset<\/button><\/div>
+      <div class="set-row danger-row"><span class="ic" style="background:#ef4444">!<\/span>Factory reset <button class="install-btn danger" id="btn-freset">Reset<\/button><\/div>
     <\/div>
     <div class="section-label">Sounds & Display<\/div>
     <div class="set-group">
@@ -891,7 +770,6 @@ function renderSettings(body){
       <div class="set-row"><span class="ic">🔊<\/span>Volume <input type="range" id="sl-vol" min="0" max="100" value="${settings.volume}"><\/div>
       <div class="set-row"><span class="ic">◐<\/span>Light mode <div class="toggle ${settings.lightMode?"on":""}" id="tg-light"><\/div><\/div>
       <div class="set-row"><span class="ic">🌙<\/span>Do Not Disturb <div class="toggle ${settings.dnd?"on":""}" id="tg-dnd"><\/div><\/div>
-      <div class="set-row"><span class="ic">🔌<\/span>Plugged in <div class="toggle ${simCharging?"on":""}" id="tg-charge"><\/div><\/div>
     <\/div>
     <div class="section-label">Accessibility<\/div>
     <div class="set-group">
@@ -902,23 +780,15 @@ function renderSettings(body){
     <div class="set-group">
       <div class="set-row"><span class="ic">🕐<\/span>24-hour clock <div class="toggle ${settings.time24?"on":""}" id="tg-24"><\/div><\/div>
     <\/div>
-    <div class="section-label">Device Powers<\/div>
-    <div class="set-group">
-      <div class="set-row"><span class="ic">📳<\/span>Vibrate <button class="install-btn" onclick="navigator.vibrate&&navigator.vibrate([200,100,200])?toast('Buzzed!'):toast('Vibration not supported here')">Test<\/button><\/div>
-      <div class="set-row"><span class="ic">🔔<\/span>Notification <button class="install-btn" onclick="realNotify()">Send<\/button><\/div>
-      <div class="set-row"><span class="ic">📤<\/span>Share <button class="install-btn" onclick="realShare()">Share<\/button><\/div>
-      <div class="set-row"><span class="ic">📋<\/span>Clipboard <button class="install-btn" onclick="realCopy()">Copy<\/button><\/div>
-      <div class="set-row"><span class="ic">🖥<\/span>Fullscreen <button class="install-btn" onclick="realFull()">Go full<\/button><\/div>
-      <div class="set-row"><span class="ic">📷<\/span>Screenshot OS <button class="install-btn" onclick="osShot()">Capture<\/button><\/div>
-      <div class="set-row"><span class="ic">☀<\/span>Keep screen awake <div class="toggle" id="tg-wake"><\/div><\/div>
-    <\/div>
     <div class="section-label">Wallpaper<\/div>
     <div class="set-group">
-      <div class="set-row" style="display:block"><button class="install-btn" id="wall-upload" style="width:100%;padding:12px">＋ Custom wallpaper<\/button>
-        <div id="wall-adjust" style="display:none;margin-top:10px">
-          <div style="color:var(--muted);font-size:12px;margin:6px 0 4px">Position<\/div>
+      <div class="set-row" style="display:block;text-align:center;padding:18px">
+        <div id="wall-prev" style="width:130px;height:210px;margin:0 auto 14px;border-radius:24px;border:4px solid var(--surface2);background-size:cover;background-position:center;box-shadow:0 8px 24px rgba(0,0,0,.4)"><\/div>
+        <button class="install-btn" id="wall-upload" style="width:100%;padding:12px">Choose a New Wallpaper<\/button>
+        <div id="wall-adjust" style="display:none;margin-top:14px;text-align:left">
+          <div style="color:var(--muted);font-size:12px;margin:4px 0 6px">Position<\/div>
           <div id="wall-pos-row" style="display:flex;gap:6px;flex-wrap:wrap"><\/div>
-          <div style="color:var(--muted);font-size:12px;margin:8px 0 4px">Fit<\/div>
+          <div style="color:var(--muted);font-size:12px;margin:10px 0 6px">Fit<\/div>
           <div id="wall-fit-row" style="display:flex;gap:6px"><\/div>
         <\/div>
       <\/div>
@@ -936,27 +806,15 @@ function renderSettings(body){
       <div class="set-row"><span class="ic">N<\/span>Model <span class="val">Nova 1<\/span><\/div>
     <\/div>`;
   const bind=(id,key)=>{ const el=document.getElementById(id);
-    el.onclick=()=>{ settings[key]=!settings[key]; el.classList.toggle("on"); saveSettings(); updateStatusIcons(); syncCC(); applyAccessibility(); tick(); }; };
-  bind("tg-wifi","wifi"); bind("tg-bt","bt"); bind("tg-dnd","dnd");
+    el.onclick=()=>{ settings[key]=!settings[key]; el.classList.toggle("on"); saveSettings(); syncCC(); applyAccessibility(); tick(); }; };
+  bind("tg-dnd","dnd");
   bind("tg-big","bigText"); bind("tg-bold","boldText"); bind("tg-24","time24");
   document.getElementById("tg-light").onclick=function(){
     settings.lightMode=!settings.lightMode; saveSettings();
     this.classList.toggle("on"); applyLightMode(); };
-  document.getElementById("tg-air").onclick=()=>{
-    settings.airplane=!settings.airplane; saveSettings();
-    document.getElementById("tg-air").classList.toggle("on");
-    if(settings.airplane){ settings.wifi=false; settings.bt=false; saveSettings();
-      document.getElementById("tg-wifi").classList.remove("on");
-      document.getElementById("tg-bt").classList.remove("on");
-      toast("Airplane mode on"); }
-    updateVals(); updateStatusIcons(); syncCC();
-  };
   document.getElementById("sl-bright").oninput=e=>{ settings.brightness=+e.target.value; saveSettings();
     applyBrightness(); document.getElementById("cc-bright").value=settings.brightness; };
   document.getElementById("sl-vol").oninput=e=>{ settings.volume=+e.target.value; saveSettings(); };
-  document.getElementById("tg-charge").onclick=function(){
-    simCharging=!simCharging; this.classList.toggle("on");
-    toast(simCharging?"Charging ⚡":"On battery"); };
 
   function askCurrent(){
     const c=prompt("Enter your CURRENT passcode to continue:");
@@ -976,13 +834,13 @@ function renderSettings(body){
     saveSettings(); return true;
   }
   document.getElementById("tg-pass").onclick=function(){
-    if(settings.passcodeOn){
+    if(settings.passcodeHash){
       if(!askCurrent()){ toast("Wrong passcode"); return; }
-      settings.passcodeOn=false; saveSettings();
+      settings.passcodeHash=null; settings.passcodeQ=null; settings.passcodeA=null;
+      saveSettings();
       this.classList.remove("on"); updateVals(); toast("Passcode lock disabled");
     } else {
       if(setNewPasscode()){
-        settings.passcodeOn=true; saveSettings();
         this.classList.add("on"); updateVals();
         toast("Passcode lock enabled ✓");
       }
@@ -999,39 +857,34 @@ function renderSettings(body){
     localStorage.clear();
     location.reload();
   };
-  document.getElementById("tg-bio").onclick=async function(){
-    if(settings.bioEnrolled){
-      settings.bioEnrolled=false; settings.bioCredId=null; saveSettings();
-      this.classList.remove("on"); updateVals(); toast("Biometric unlock disabled"); return;
-    }
-    if(!window.PublicKeyCredential){ toast("This browser doesn't support biometrics"); return; }
-    try{
-      const cred=await navigator.credentials.create({ publicKey:{
-        challenge:new Uint8Array(32),
-        rp:{ name:BRAND }, user:{ id:new Uint8Array(16), name:"nova-user", displayName:BRAND+" Owner" },
-        pubKeyCredParams:[{type:-7,name:"ES256"},{type:-257,name:"RS256"}],
-        authenticatorSelection:{ authenticatorAttachment:"platform", userVerification:"required" },
-        timeout:60000
-      }});
-      settings.bioCredId=bufToBase64(cred.rawId);
-      settings.bioEnrolled=true; saveSettings();
-      this.classList.add("on"); updateVals();
-      toast("Biometric enrolled ✓");
-    }catch(e){ toast("Enrollment failed or cancelled"); }
-  };
 
+  function paintPreview(){
+    const pv=document.getElementById("wall-prev");
+    if(settings.customWall){
+      pv.style.background=`center no-repeat url(${settings.customWall})`;
+      pv.style.backgroundSize = settings.wallFit==="100% 100%" ? "100% 100%" : settings.wallFit;
+      pv.style.backgroundPosition = settings.wallPos==="left" ? "left center"
+        : settings.wallPos==="right" ? "right center"
+        : settings.wallPos==="top" ? "center top"
+        : settings.wallPos==="bottom" ? "center bottom" : "center";
+    } else {
+      pv.style.background=WALLPAPERS[settings.wallpaper];
+      pv.style.backgroundSize="cover";
+    }
+  }
   document.getElementById("wall-upload").onclick=()=>{
     const inp=document.createElement("input"); inp.type="file"; inp.accept="image/*";
     inp.onchange=()=>{ const f=inp.files[0]; if(!f)return;
       const r=new FileReader();
       r.onload=()=>{ settings.customWall=r.result; saveSettings();
-        applyWallpaper();
+        applyWallpaper(); paintPreview();
         document.getElementById("wall-adjust").style.display="block";
         toast("Custom wallpaper set ✓"); };
       r.readAsDataURL(f); };
     inp.click();
   };
   if(settings.customWall) document.getElementById("wall-adjust").style.display="block";
+  paintPreview();
   const posRow=document.getElementById("wall-pos-row"), fitRow=document.getElementById("wall-fit-row");
   const POSITIONS=[["center","Center"],["top","Top"],["bottom","Bottom"],["left","Left"],["right","Right"]];
   const FITS=[["cover","Fill"],["contain","Fit whole"],["100% 100%","Stretch"]];
@@ -1040,13 +893,13 @@ function renderSettings(body){
     POSITIONS.forEach(p=>{
       const b=document.createElement("button"); b.className="install-btn"+(settings.wallPos===p[0]?"":" installed");
       b.textContent=p[1]; b.style.padding="7px 12px";
-      b.onclick=()=>{ settings.wallPos=p[0]; saveSettings(); applyWallpaper(); buildAdj(); };
+      b.onclick=()=>{ settings.wallPos=p[0]; saveSettings(); applyWallpaper(); paintPreview(); buildAdj(); };
       posRow.appendChild(b);
     });
     FITS.forEach(f=>{
       const b=document.createElement("button"); b.className="install-btn"+(settings.wallFit===f[0]?"":" installed");
       b.textContent=f[1]; b.style.padding="7px 12px";
-      b.onclick=()=>{ settings.wallFit=f[0]; saveSettings(); applyWallpaper(); buildAdj(); };
+      b.onclick=()=>{ settings.wallFit=f[0]; saveSettings(); applyWallpaper(); paintPreview(); buildAdj(); };
       fitRow.appendChild(b);
     });
   }
@@ -1054,9 +907,9 @@ function renderSettings(body){
   const wr=document.getElementById("wall-row");
   WALLPAPERS.forEach((w,i)=>{
     const sw=document.createElement("div");
-    sw.style.cssText=`width:56px;height:56px;border-radius:16px;background:${w};cursor:pointer;border:3px solid ${!settings.customWall&&settings.wallpaper===i?"var(--brand-color)":"transparent"}`;
+    sw.style.cssText=`width:56px;height:56px;border-radius:16px;background:${w};background-size:cover;cursor:pointer;border:3px solid ${!settings.customWall&&settings.wallpaper===i?"var(--brand-color)":"transparent"}`;
     sw.onclick=()=>{ settings.wallpaper=i; settings.customWall=null; saveSettings();
-      applyWallpaper();
+      applyWallpaper(); paintPreview();
       document.getElementById("wall-adjust").style.display="none";
       [...wr.children].forEach(c=>c.style.borderColor="transparent");
       sw.style.borderColor="var(--brand-color)"; };
@@ -1065,20 +918,9 @@ function renderSettings(body){
   applyWallpaper();
   applyBrightness(); applyAccessibility(); applyLightMode();
   updateVals(); updateStatusIcons(); syncCC();
-  const wk=document.getElementById("tg-wake");
-  if(wk) wk.onclick=async function(){
-    this.classList.toggle("on");
-    if(this.classList.contains("on")){
-      try{ wakeLock=await navigator.wakeLock.request("screen"); toast("Screen will stay awake");
-        wakeLock.addEventListener("release",()=>{ wakeLock=null; });
-      }catch(e){ toast("Wake lock not supported"); this.classList.remove("on"); }
-    } else if(wakeLock){ await wakeLock.release(); toast("Screen can sleep again"); }
-  };
   function updateVals(){
-    document.getElementById("pc-val").textContent=settings.passcodeOn?"On":"Off";
-    document.getElementById("bio-val").textContent=settings.bioEnrolled?"Enrolled":"Off";
+    document.getElementById("pc-val").textContent=settings.passcodeHash?"On":"Off";
     document.getElementById("wifi-val").textContent=settings.wifi?(settings.wifiNet||"Not connected"):"Off";
-    document.getElementById("bt-val").textContent=settings.bt?"On":"Off";
   }
 }
 function applyBrightness(){
@@ -1094,82 +936,26 @@ function applyLightMode(){
 
 function syncCC(){
   document.getElementById("cc-wifi").classList.toggle("on",settings.wifi);
-  document.getElementById("cc-bt").classList.toggle("on",settings.bt);
   document.getElementById("cc-dnd").classList.toggle("on",settings.dnd);
 }
 document.getElementById("cc-wifi").onclick=()=>{ settings.wifi=!settings.wifi; saveSettings(); updateStatusIcons(); syncCC(); if(currentApp==="settings") renderApp("settings"); };
-document.getElementById("cc-bt").onclick=()=>{ settings.bt=!settings.bt; saveSettings(); updateStatusIcons(); syncCC(); if(currentApp==="settings") renderApp("settings"); };
 document.getElementById("cc-dnd").onclick=()=>{ settings.dnd=!settings.dnd; saveSettings(); syncCC(); };
-document.getElementById("cc-flash").onclick=function(){ this.classList.toggle("on"); toast("Flashlight is a vibe ✨"); };
+document.getElementById("cc-shot").onclick=function(){
+  cc.classList.remove("open");
+  let n=5;
+  const cv=document.createElement("div");
+  cv.style.cssText="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:95;font-size:90px;font-weight:700;color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.8)";
+  cv.textContent=n;
+  document.getElementById("device").appendChild(cv);
+  const iv=setInterval(()=>{
+    n--;
+    if(n>0){ cv.textContent=n; return; }
+    clearInterval(iv); cv.remove();
+    osShot();
+  },1000);
+};
 document.getElementById("cc-bright").oninput=e=>{ settings.brightness=+e.target.value; saveSettings(); applyBrightness(); };
 syncCC();
-
-const NETWORKS=[
-  {name:"HomeNet_5G",strength:"▂▄▆"},{name:"NETGEAR-42",strength:"▂▄"},
-  {name:"CoffeeShop_Guest",strength:"▂"},{name:"Linksys_Default",strength:"▂▄"},
-  {name:"FBI Surveillance Van",strength:"▂▄▆"}];
-const BT_DEVICES=["Nova Buds","Car Audio","JBL Flip 6","Keyboard K380"];
-document.getElementById("wifi-modal").onclick=e=>{ if(e.target.id==="wifi-modal") e.target.classList.remove("open"); };
-document.getElementById("bt-modal").onclick=e=>{ if(e.target.id==="bt-modal") e.target.classList.remove("open"); };
-function showWifiModal(){
-  const modal=document.getElementById("wifi-modal"), list=document.getElementById("wifi-list");
-  modal.classList.add("open"); list.innerHTML='<div style="color:var(--muted);padding:10px">Scanning…<\/div>';
-  setTimeout(()=>{
-    list.innerHTML="";
-    NETWORKS.forEach(n=>{
-      const r=document.createElement("div"); r.className="net-row";
-      r.innerHTML=`<span>${n.strength}<\/span> ${n.name}<small>${n.name===settings.wifiNet?"Connected":""}<\/small>`;
-      r.onclick=()=>{ settings.wifiNet=n.name; settings.wifi=true; saveSettings();
-        modal.classList.remove("open"); toast("Connected to "+n.name);
-        updateStatusIcons(); if(currentApp==="settings") renderApp("settings"); };
-      list.appendChild(r);
-    });
-  },1200);
-}
-function showBtModal(){
-  const modal=document.getElementById("bt-modal"), list=document.getElementById("bt-list");
-  modal.classList.add("open");
-  list.innerHTML="";
-  const realBtn=document.createElement("button");
-  realBtn.className="install-btn"; realBtn.textContent="Scan real devices";
-  realBtn.style.cssText="width:100%;margin:10px 0;padding:12px";
-  realBtn.onclick=async()=>{
-    try {
-      const device=await navigator.bluetooth.requestDevice({ acceptAllDevices:true });
-      const r=document.createElement("div"); r.className="net-row";
-      r.innerHTML=`🟢 <strong>${device.name||"Unnamed device"}<\/strong><small>REAL<\/small>`;
-      list.appendChild(r);
-      toast("Connected to real device: "+(device.name||"unnamed"));
-      device.addEventListener("gattserverdisconnected",()=>toast("Disconnected: "+(device.name||"device")));
-    } catch(err) {
-      if(err.name==="NotFoundError") toast("No device chosen");
-      else toast("Real Bluetooth not supported in this browser");
-    }
-  };
-  list.appendChild(realBtn);
-  const simLabel=document.createElement("div");
-  simLabel.style.cssText="color:var(--muted);font-size:12px;padding:6px 0";
-  simLabel.textContent="Simulated devices:";
-  list.appendChild(simLabel);
-  setTimeout(()=>{
-    BT_DEVICES.forEach(n=>{
-      const r=document.createElement("div"); r.className="net-row";
-      r.innerHTML=`🔵 ${n}<small><\/small>`;
-      r.onclick=()=>{ modal.classList.remove("open"); toast("Paired with "+n); };
-      list.appendChild(r);
-    });
-  },1200);
-}
-
-function renderNotes(body){
-  body.innerHTML=`<textarea id="note-input" placeholder="Start typing..."><\/textarea>
-    <div id="note-status">Saved<\/div>`;
-  const ta=body.querySelector("#note-input"), st=body.querySelector("#note-status");
-  ta.value=localStorage.getItem("novaui_note")||"";
-  let timer;
-  ta.addEventListener("input",()=>{ st.textContent="Typing…"; clearTimeout(timer);
-    timer=setTimeout(()=>{ localStorage.setItem("novaui_note",ta.value); st.textContent="Saved ✓"; },500); });
-}
 
 function renderCalc(body){
   body.innerHTML=`<div id="calc-display"><div id="calc-expr"><\/div><div id="calc-result">0<\/div><\/div>
@@ -1229,6 +1015,7 @@ function renderCamera(body){
         <div id="camera-msg" style="color:var(--muted);font-size:14px;position:absolute;top:40%;width:100%;text-align:center">Requesting camera…<\/div>
       <\/div>
       <div style="padding:12px 0 4px;display:flex;gap:10px;align-items:center;justify-content:center">
+        <button class="back-btn" id="cam-mode" title="Photo/Video">🎬<\/button>
         <button class="back-btn" id="cam-flip" title="Flip camera">🔄<\/button>
         <button class="capture-btn" id="capture" style="display:none"><\/button>
         <button class="back-btn" id="cam-cog" title="Camera settings">⚙️<\/button>
@@ -1271,6 +1058,27 @@ function renderCamera(body){
   start();
   applyLook();
   body.querySelector("#cam-flip").onclick=()=>{ camFacing=camFacing==="environment"?"user":"environment"; start(); };
+  let pinchStart=0;
+  v.addEventListener("touchstart",e=>{ if(e.touches.length===2){
+    const dx=e.touches[0].clientX-e.touches[1].clientX, dy=e.touches[0].clientY-e.touches[1].clientY;
+    pinchStart=Math.hypot(dx,dy); }},{passive:true});
+  v.addEventListener("touchmove",e=>{ if(e.touches.length===2 && pinchStart){
+    const dx=e.touches[0].clientX-e.touches[1].clientX, dy=e.touches[0].clientY-e.touches[1].clientY;
+    const d=Math.hypot(dx,dy);
+    const z=Math.min(100,Math.max(1,camZoom*(d/pinchStart)));
+    if(Math.abs(z-camZoom)>0.2){ camZoom=Math.round(z*10)/10; applyZoom();
+      toast(camZoom+"x"); pinchStart=d; } }},{passive:true});
+  v.addEventListener("touchend",()=>{ pinchStart=0; });
+  let camMode="photo", mediaRec=null, chunks=[], recTimer=null;
+  body.querySelector("#cam-mode").onclick=function(){
+    camMode = camMode==="photo" ? "video" : "photo";
+    this.style.color = camMode==="video" ? "#ef4444" : "var(--brand-color)";
+    toast(camMode==="video" ? "Video mode — press shutter to record" : "Photo mode");
+  };
+  const stopRec=()=>{
+    if(mediaRec && mediaRec.state!=="inactive") mediaRec.stop();
+    clearInterval(recTimer);
+  };
   body.querySelector("#cam-cog").onclick=()=>{
     const p=body.querySelector("#cam-settings");
     if(p.style.display==="none"){
@@ -1344,22 +1152,47 @@ function renderCamera(body){
     } else p.style.display="none";
   };
   body.querySelector("#capture").onclick=()=>{
-    const c=document.createElement("canvas");
-    c.width=Math.round(v.videoWidth/camZoom);
-    c.height=Math.round(v.videoHeight/camZoom);
-    const sx=(v.videoWidth-c.width)/2, sy=(v.videoHeight-c.height)/2;
-    const ctx=c.getContext("2d");
-    ctx.filter=camLookFilter;
-    if(camFacing==="user") { ctx.translate(c.width,0); ctx.scale(-1,1); }
-    ctx.drawImage(v,sx,sy,c.width,c.height,0,0,c.width,c.height);
-    gallery.unshift({img:c.toDataURL("image/jpeg",0.9), date:new Date().toLocaleString()});
-    saveGallery();
-    settings.badgeGallery=(gallery.filter(p=>!p.del).length>9)?9:gallery.filter(p=>!p.del).length;
-    saveSettings(); badgeTick();
-    toast("Photo saved to Gallery ✓");
+    if(camMode==="photo"){
+      const c=document.createElement("canvas");
+      c.width=Math.round(v.videoWidth/camZoom);
+      c.height=Math.round(v.videoHeight/camZoom);
+      const sx=(v.videoWidth-c.width)/2, sy=(v.videoHeight-c.height)/2;
+      const ctx=c.getContext("2d");
+      ctx.filter=camLookFilter;
+      if(camFacing==="user") { ctx.translate(c.width,0); ctx.scale(-1,1); }
+      ctx.drawImage(v,sx,sy,c.width,c.height,0,0,c.width,c.height);
+      gallery.unshift({img:c.toDataURL("image/jpeg",0.9), date:new Date().toLocaleString()});
+      saveGallery();
+      settings.badgeGallery=(gallery.filter(p=>!p.del).length>9)?9:gallery.filter(p=>!p.del).length;
+      saveSettings(); badgeTick();
+      toast("Photo saved to Gallery ✓");
+    } else if(!mediaRec || mediaRec.state==="inactive"){
+      mediaRec=new MediaRecorder(camStream,{mimeType:MediaRecorder.isTypeSupported("video/mp4")?"video/mp4":""});
+      chunks=[];
+      mediaRec.ondataavailable=e=>chunks.push(e.data);
+      mediaRec.onstop=()=>{
+        const blob=new Blob(chunks,{type:"video/mp4"});
+        videoClips.unshift({url:URL.createObjectURL(blob), date:new Date().toLocaleString()});
+        toast("Video saved ✓");
+        body.querySelector("#capture").style.background="#fff";
+        body.querySelector("#capture").style.boxShadow="0 0 0 4px rgba(255,255,255,.3)";
+      };
+      mediaRec.start();
+      let secs=0;
+      toast("Recording… press again to stop");
+      const cap=body.querySelector("#capture");
+      cap.style.background="#ef4444";
+      recTimer=setInterval(()=>{ secs++; cap.style.boxShadow="0 0 0 4px rgba(239,68,68,"+(0.3+0.3*Math.abs(Math.sin(secs)))+")"; },500);
+    } else {
+      stopRec();
+    }
   };
 }
 
+function dataURItoBlob(u){
+  const [meta,b64]=u.split(","); const mime=meta.match(/:(.*?);/)[1];
+  return new Blob([Uint8Array.from(atob(b64),c=>c.charCodeAt(0))],{type:mime});
+}
 let trashView=false;
 function renderGallery(body){
   body.innerHTML=`<div style="display:flex;gap:8px;margin-bottom:12px">
@@ -1368,7 +1201,7 @@ function renderGallery(body){
       <button class="install-btn ${trashView?"installed":""}" id="gv-trash" style="padding:12px">Deleted<\/button>
     <\/div>
     <input type="file" id="upload-file" accept="image/*" style="display:none">
-    <div class="gallery-grid" id="gg"><\/div><div id="gallery-full"><\/div>`;
+    <div class="gallery-grid" id="gg"><\/div>`;
   body.querySelector("#upload-btn").onclick=()=>body.querySelector("#upload-file").click();
   body.querySelector("#upload-file").onchange=e=>{
     const f=e.target.files[0]; if(!f) return;
@@ -1379,31 +1212,50 @@ function renderGallery(body){
   };
   body.querySelector("#gv-main").onclick=()=>{ trashView=false; renderGallery(body); };
   body.querySelector("#gv-trash").onclick=()=>{ trashView=true; renderGallery(body); };
-  const gg=body.querySelector("#gg"), full=body.querySelector("#gallery-full");
+  const gg=body.querySelector("#gg");
   const shown=gallery.filter(p=>trashView? p.del : !p.del);
   if(!shown.length) gg.innerHTML='<div style="color:var(--muted);grid-column:1/-1;text-align:center;padding:40px 0">'+
     (trashView?"Nothing deleted.":"No photos yet. Take one with Camera 📷")+'<\/div>';
   shown.forEach(p=>{
     const el=document.createElement("div"); el.className="gallery-item";
     el.style.background=`center/cover url(${p.img})`;
-    el.onclick=()=>{
-      full.innerHTML=`<img class="gallery-img-full" src="${p.img}">
-        <div style="display:flex;gap:8px;margin-top:10px">
-        ${trashView
-          ?`<button class="install-btn" style="flex:1" id="p-restore">Restore<\/button>
-            <button class="install-btn danger" style="flex:1" id="p-kill">Delete forever<\/button>`
-          :`<small style="color:var(--muted);flex:1">${p.date}<\/small>
-            <button class="install-btn danger" id="p-del">Delete<\/button>`}
-        <\/div>`;
-      if(trashView){
-        full.querySelector("#p-restore").onclick=()=>{ p.del=false; saveGallery(); renderGallery(body); toast("Restored ✓"); };
-        full.querySelector("#p-kill").onclick=()=>{ gallery=gallery.filter(x=>x!==p); saveGallery(); renderGallery(body); toast("Gone forever"); };
-      } else {
-        full.querySelector("#p-del").onclick=()=>{ p.del=true; saveGallery(); renderGallery(body); toast("Moved to Recently Deleted"); };
-      }
-    };
+    el.onclick=()=>openLightbox(p);
     gg.appendChild(el);
   });
+  videoClips.forEach(v2=>{
+    const el=document.createElement("div"); el.className="gallery-item";
+    el.style.cssText="display:flex;align-items:center;justify-content:center;font-size:24px";
+    el.innerHTML="🎬";
+    el.onclick=()=>openLightbox({video:v2.url,date:v2.date});
+    gg.appendChild(el);
+  });
+}
+function openLightbox(p){
+  const ov=document.createElement("div");
+  ov.style.cssText="position:absolute;inset:0;background:#000;z-index:85;display:flex;flex-direction:column;align-items:center;justify-content:center";
+  ov.innerHTML=`${p.video
+    ?`<video style="max-width:100%;max-height:72%;border-radius:14px" src="${p.video}" controls autoplay><\/video>`
+    :`<img style="max-width:100%;max-height:72%;border-radius:14px;object-fit:contain" src="${p.img}">`}
+    <div style="display:flex;gap:10px;align-items:center;margin-top:16px;padding:0 16px">
+      <small style="color:var(--muted);flex:1;font-size:12px">${p.date}<\/small>
+      ${p.video?"":(trashView
+        ?`<button class="install-btn" id="p-restore">Restore<\/button>
+          <button class="install-btn danger" id="p-kill">Delete forever<\/button>`
+        :`<button class="install-btn" id="p-share">Share<\/button>
+          <button class="install-btn danger" id="p-del">Delete<\/button>`)}
+      <button class="back-btn" id="p-close">✕<\/button>
+    <\/div>`;
+  document.getElementById("device").appendChild(ov);
+  ov.querySelector("#p-close").onclick=()=>ov.remove();
+  if(p.video){ }
+  else if(trashView){
+    ov.querySelector("#p-restore").onclick=()=>{ p.del=false; saveGallery(); ov.remove(); renderGallery(document.getElementById("app-body")); toast("Restored ✓"); };
+    ov.querySelector("#p-kill").onclick=()=>{ gallery=gallery.filter(x=>x!==p); saveGallery(); ov.remove(); renderGallery(document.getElementById("app-body")); toast("Gone forever"); };
+  } else {
+    ov.querySelector("#p-share").onclick=()=>{ if(navigator.share) navigator.share({title:"Photo", files:[new File([dataURItoBlob(p.img)],"photo.jpg",{type:"image/jpeg"})]}).catch(()=>{}); else toast("Share not supported"); };
+    ov.querySelector("#p-del").onclick=()=>{ p.del=true; saveGallery(); ov.remove(); renderGallery(document.getElementById("app-body")); toast("Moved to Recently Deleted"); };
+  }
+  if(navigator.vibrate) navigator.vibrate(15);
 }
 
 let storeCat="All";
@@ -1452,28 +1304,6 @@ function renderStore(body){
 }
 function fmtMB(mb){ return mb>=1024?(mb/1024).toFixed(1)+" GB":mb+" MB"; }
 
-function realNotify(){
-  if(!("Notification" in window)){ toast("Notifications not supported here"); return; }
-  Notification.requestPermission().then(p=>{
-    if(p==="granted") new Notification(BRAND,{ body:"This is a REAL system notification from "+BRAND+"! 🚀" });
-    else toast("Permission denied");
-  });
-}
-function realShare(){
-  if(navigator.share){ navigator.share({ title:BRAND, text:"Check out my custom OS, "+BRAND+"!" }); }
-  else toast("Share not supported in this browser");
-}
-function realCopy(){
-  navigator.clipboard.writeText("I built my own OS: "+BRAND+" "+BRAND_VERSION)
-    .then(()=>toast("Copied to your REAL clipboard ✓"))
-    .catch(()=>toast("Clipboard blocked by browser"));
-}
-function realFull(){
-  const d=document.getElementById("device");
-  if(document.fullscreenElement){ document.exitFullscreen(); }
-  else if(d.requestFullscreen){ d.requestFullscreen(); toast("Real fullscreen 🔥"); }
-  else toast("Fullscreen not supported");
-}
 function osShot(){
   if(typeof html2canvas==="undefined"){
     const s=document.createElement("script");
@@ -1491,7 +1321,6 @@ function osShot(){
     toast("Screenshot saved to Gallery ✓");
   });
 }
-let wakeLock=null;
 
 document.getElementById("home-indicator").addEventListener("click",()=>{
   if(document.getElementById("game-layer").classList.contains("open")) closeGameLayer();
