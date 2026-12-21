@@ -532,6 +532,7 @@ let settings = Object.assign({
   badgeAppstore:0, badgeGallery:0,
   customWall:null, wallFit:"cover", wallPos:"center"
 }, JSON.parse(localStorage.getItem("novaui_settings") || "{}"));
+  if(settings.passcodeHash && !settings.passcodeQ){ delete settings.passcodeHash; saveSettings(); }
 function saveSettings(){ localStorage.setItem("novaui_settings", JSON.stringify(settings)); }
 function saveInstalled(){ localStorage.setItem("novaui_installed", JSON.stringify(installed)); }
 function saveGallery(){ localStorage.setItem("novaui_gallery", JSON.stringify(gallery)); }
