@@ -443,113 +443,20 @@ draw();
 
   { name:"Nova Search", cat:"Utilities", icon:"🔍", bg:"linear-gradient(145deg,#f87171,#b91c1c)", code:
 `<!DOCTYPE html><html><head><meta name=viewport content="width=device-width,initial-scale=1"><style>
-body{font-family:sans-serif;background:#0b0d12;margin:0;padding:0 14px 20px;color:#fff}
-#warn{background:#7f1d1d;border:1px solid #ef4444;color:#fca5a5;padding:12px 14px;margin:20px -14px 12px;font-size:12px;line-height:1.5;text-align:center;font-weight:600}
-.bar{display:flex;gap:8px;position:sticky;top:0;background:#0b0d12;padding:4px 0 12px}
-input{flex:1;border:none;border-radius:22px;padding:13px 18px;background:#1a1d26;color:#fff;font-size:15px}
-button{border:none;border-radius:22px;background:#0a84ff;color:#fff;font-weight:bold;padding:0 20px;cursor:pointer}
-.card{background:#1a1d26;border-radius:18px;padding:16px;margin:12px 0;line-height:1.5}
-.card h3{margin-bottom:6px}
-.card img{width:100%;border-radius:12px;margin-bottom:10px}
-.card a{color:#5eb0ff;text-decoration:none;font-size:14px}
-.snip{color:#c9c9cf;font-size:14px}
-.src{color:#888;font-size:12px;margin-top:8px}
+body{font-family:sans-serif;background:#0b0d12;margin:0;padding:0 14px;display:flex;align-items:center;justify-content:center;min-height:100vh}
+#warn{background:#7f1d1d;border:1px solid #ef4444;color:#fca5a5;padding:18px 16px;font-size:13px;line-height:1.6;text-align:center;font-weight:600;border-radius:14px}
 <\/style><\/head><body>
-<div id=warn>⚠️ SECURE DEVELOPMENT BUILD — Nova Search beta. This application is protected software. Attempting to tamper with, reverse-engineer, or exploit it is logged and prohibited. Violators will be permanently locked out of this device. Authorized personnel only.<\/div>
-<div class=bar><input id=q placeholder="Search the web…"><button onclick=go()>Search<\/button><\/div>
-<div id=out><\/div>
-<script>
-const out=document.getElementById("out"),q=document.getElementById("q");
-async function go(){
-const s=q.value.trim();if(!s)return;
-out.innerHTML='<div style="color:#888;padding:20px;text-align:center">Searching…<\/div>';
-let html="",ok=0;
-const ddP=fetch("https://api.duckduckgo.com/?q="+encodeURIComponent(s)+"&format=json&no_html=1")
-  .then(r=>r.json()).then(dd=>{
-    ok++;
-    if(dd.AbstractText){
-      html+='<div class=card><h3>'+dd.Heading+'<\/h3><p class=snip>'+dd.AbstractText+'<\/p>'+
-      (dd.Image?'<img src="'+(dd.Image.startsWith("http")?dd.Image:"https://duckduckgo.com"+dd.Image)+'">':'')+
-      '<a href="'+dd.AbstractURL+'" target=_blank>Read more ↗<\/a><div class=src>Source: '+dd.AbstractSource+'<\/div><\/div>';
-    }
-    if(dd.RelatedTopics&&dd.RelatedTopics.length){
-      const flat=dd.RelatedTopics.filter(t=>t.Text).slice(0,5);
-      if(flat.length){
-        html+='<div class=card><h3>Related<\/h3>'+flat.map(t=>
-        '<p class=snip>• <a href="'+t.FirstURL+'" target=_blank>'+t.Text+'<\/a><\/p>').join("")+'<\/div>';
-      }
-    }
-  }).catch(()=>{});
-const wikiP=fetch("https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch="+encodeURIComponent(s)+"&format=json&origin=*")
-  .then(r=>r.json()).then(wiki=>{
-    const hits=wiki.query&&wiki.query.search;
-    if(hits&&hits.length){
-      ok++;
-      html+='<div class=card><h3>From Wikipedia<\/h3>'+hits.slice(0,5).map(h=>
-      '<p class=snip>• <a href="https://en.wikipedia.org/wiki/'+encodeURIComponent(h.title.replace(/ /g,"_"))+'" target=_blank>'+h.title+'<\/a><br>'+h.snippet.replace(/<[^>]+>/g,"")+'…<\/p>').join("")+'<\/div>';
-    }
-  }).catch(()=>{});
-await Promise.all([ddP,wikiP]);
-out.innerHTML=html||(ok>0
-  ?'<div style="color:#888;padding:20px;text-align:center">No results found for that.<\/div>'
-  :'<div style="color:#888;padding:20px;text-align:center">0 sources responded — the network may be restricted on this connection.<\/div>');
-}
-q.addEventListener("keydown",e=>{if(e.key==="Enter")go();});
-<\/script><\/body><\/html>` },
+<div id=warn>⚠️ SECURE DEVELOPMENT BUILD<br><br>Nova Search is under active development and is not operational.<br><br>This application is protected software. Attempting to tamper with, reverse-engineer, or exploit it is logged and prohibited. Violators will be permanently locked out of this device.<br><br>Authorized personnel only.<\/div>
+<\/body><\/html>` },
 
   { name:"Image Search", cat:"Utilities", icon:"🖼", bg:"linear-gradient(145deg,#f472b6,#6d28d9)", code:
 `<!DOCTYPE html><html><head><meta name=viewport content="width=device-width,initial-scale=1"><style>
-body{font-family:sans-serif;background:#0b0d12;margin:0;padding:0 12px 20px;color:#fff}
-#warn{background:#7f1d1d;border:1px solid #ef4444;color:#fca5a5;padding:12px 14px;margin:20px -12px 12px;font-size:12px;line-height:1.5;text-align:center;font-weight:600}
-.bar{display:flex;gap:8px;position:sticky;top:0;background:#0b0d12;padding:4px 0 12px;z-index:5}
-input{flex:1;border:none;border-radius:22px;padding:13px 18px;background:#1a1d26;color:#fff;font-size:15px}
-button{border:none;border-radius:22px;background:#0a84ff;color:#fff;font-weight:bold;padding:0 20px;cursor:pointer}
-#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-#grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;cursor:pointer;background:#1a1d26}
-#full{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px;z-index:10}
-#full img{max-width:100%;max-height:75%;border-radius:14px;object-fit:contain}
-#full p{color:#aaa;font-size:13px;margin-top:12px;text-align:center}
-#full button{margin-top:14px}
+body{font-family:sans-serif;background:#0b0d12;margin:0;padding:0 14px;display:flex;align-items:center;justify-content:center;min-height:100vh}
+#warn{background:#7f1d1d;border:1px solid #ef4444;color:#fca5a5;padding:18px 16px;font-size:13px;line-height:1.6;text-align:center;font-weight:600;border-radius:14px}
 <\/style><\/head><body>
-<div id=warn>⚠️ SECURE DEVELOPMENT BUILD — Image Search beta. This application is protected software. Attempting to tamper with, reverse-engineer, or exploit it is logged and prohibited. Violators will be permanently locked out of this device. Authorized personnel only.<\/div>
-<div class=bar><input id=q placeholder="Search images…"><button onclick=go()>Go<\/button><\/div>
-<div id=grid><\/div>
-<div id=full><img id=big><p id=cap><\/p><button onclick="full.style.display='none'">Close<\/button><\/div>
-<script>
-const grid=document.getElementById("grid"),q=document.getElementById("q");
-async function go(){
-const s=q.value.trim();if(!s)return;
-grid.innerHTML='<div style="color:#888;grid-column:1/-1;text-align:center;padding:30px">Searching…<\/div>';
-let results=[],ok=0,errs=[];
-function push(thumb,fullSrc,cap){ if(thumb) results.push({thumb:thumb,full:fullSrc,cap:cap}); }
-const wkP=fetch("https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch="+encodeURIComponent(s)+"&gsrlimit=50&gsrnamespace=6&prop=imageinfo&iiprop=url&iiurlwidth=300&format=json&origin=*")
-  .then(r=>r.json()).then(d=>{
-    const pages=(d.query&&d.query.pages)||{};
-    if(Object.keys(pages).length)ok++;
-    Object.values(pages).forEach(pg=>{
-      const ii=pg.imageinfo&&pg.imageinfo[0];
-      if(ii)push(ii.thumburl,ii.url,(pg.title||"").replace("File:","")+" — Wikimedia");
-    });
-  }).catch(e=>{errs.push("wiki:"+(e&&e.message||"?"));});
-const ovP=fetch("https://api.openverse.org/v1/images/?q="+encodeURIComponent(s)+"&page_size=20&license_type=commercial")
-  .then(r=>r.json()).then(d=>{
-    if(d.results){ok++;}
-    (d.results||[]).forEach(im=>push(im.thumbnail||im.url,im.url,(im.title||"")+" — "+(im.creator||"unknown")));
-  }).catch(e=>{errs.push("openverse:"+(e&&e.message||"?"));});
-await Promise.all([wkP,ovP]);
-grid.innerHTML="";
-results.forEach(im=>{
-const el=document.createElement("img");
-el.loading="lazy";
-el.src=im.thumb;
-el.onclick=()=>{big.src=im.full;cap.textContent=im.cap;full.style.display="flex";};
-grid.appendChild(el);
-});
-if(!results.length)grid.innerHTML='<div style="color:#888;grid-column:1/-1;text-align:center;padding:30px">'+
-  (ok>0?"No images found for that.":"0 of 2 sources responded on this connection.<br><small>"+errs.join(" · ")+"</small>")+'<\/div>';
-}
-q.addEventListener("keydown",e=>{if(e.key==="Enter")go();});
-<\/script><\/body><\/html>` },
+<div id=warn>⚠️ SECURE DEVELOPMENT BUILD<br><br>Image Search is under active development and is not operational.<br><br>This application is protected software. Attempting to tamper with, reverse-engineer, or exploit it is logged and prohibited. Violators will be permanently locked out of this device.<br><br>Authorized personnel only.<\/div>
+<\/body><\/html>` },
+
 
   { name:"Browser", cat:"Utilities", icon:"🌐", bg:"linear-gradient(145deg,#60a5fa,#1d4ed8)", code:
 `<!DOCTYPE html><html><head><meta name=viewport content="width=device-width,initial-scale=1"><style>
